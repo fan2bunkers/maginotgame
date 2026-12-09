@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tutoriel — Offensive sur la Ligne Maginot</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #e8eee8;
+      --muted: #b0bdb2;
+      --gold: #e4bd70;
+      --panel: #17211d;
+      --line: #304139;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 32px 18px;
+      background: #101715; color: var(--ink);
+      font: 16px/1.6 Inter, "Segoe UI", sans-serif;
+    }
+    main { width: min(760px, 100%); margin: 0 auto; }
+    header, section {
+      margin-bottom: 16px; padding: 22px;
+      border: 1px solid var(--line); border-radius: 12px;
+      background: linear-gradient(150deg, #1a2622, var(--panel));
+    }
+    h1, h2 { margin-top: 0; color: var(--gold); }
+    h1 { font-size: clamp(24px, 5vw, 34px); }
+    h2 { margin-bottom: 8px; font-size: 19px; }
+    p { margin: 8px 0; }
+    ul, ol { margin: 8px 0 0; padding-left: 24px; }
+    li + li { margin-top: 6px; }
+    a { color: var(--gold); }
+    .back {
+      display: inline-block; padding: 10px 16px; border: 1px solid #c5a35b;
+      border-radius: 7px; background: linear-gradient(135deg, #ebcb7c, #c99d4c);
+      color: #162019; font-weight: 800; text-decoration: none;
+    }
+    .back[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Tutoriel — Offensive sur la Ligne Maginot</h1>
+      <p>Vous commandez les forces d’assaut allemandes. Détruisez les fortifications et prenez les villes.</p>
+      <a class="back" href="index.html">Retour au jeu</a>
+    </header>
+    <section>
+      <h2>Déroulement d’une partie</h2>
+      <ol>
+        <li>Déployez vos unités de combat en Belgique ou dans une zone conquise. Les positions d’artillerie fixes ne peuvent être placées qu’en Belgique, jamais dans une zone capturée.</li>
+        <li>Cliquez sur une unité, puis sur une fortification, une position d’artillerie ou une ville pour définir son objectif. Un clic droit donne également un ordre à l’unité sélectionnée.</li>
+        <li>Les unités suivent un itinéraire vers leur objectif. Les fortifications ouvrent le feu dès que l’assaut est lancé.</li>
+        <li>Détruisez les ouvrages, puis prenez les trois villes. Chaque ville conquise rapporte 250 francs pour recruter des renforts.</li>
+        <li>Chaque fortification, position d’artillerie ou barrage détruit rapporte 50 francs.</li>
+        <li>Si toutes vos troupes sont perdues et que vous n’avez plus assez d’argent pour déployer de l’infanterie, la campagne se termine par une défaite.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Forces d’assaut</h2>
+      <ul>
+        <li>La section d’infanterie est économique et équilibrée.</li>
+        <li>Les side-cars sont rapides mais résistent moins aux tirs ; ils doivent être déployés sur une route et suivent les routes.</li>
+        <li>Les pelotons de chars sont solides et infligent de lourds dégâts. Ils doivent être déployés sur une route et peuvent tirer sur les fortifications et les positions d’artillerie à portée sans les rejoindre.</li>
+        <li>Les barrages routiers bloquent toutes vos unités, y compris les side-cars, jusqu’à ce qu’elles les détruisent.</li>
+        <li>Des sections d’infanterie et des pelotons de chars français défendent les villes, avancent vers vos unités proches et les attaquent en territoire français.</li>
+        <li>Déployez jusqu’à trois positions d’artillerie. Pendant l’assaut, sélectionnez-en une puis cliquez sur la carte pour frapper les fortifications dans son rayon.</li>
+        <li>Sélectionnez « Portées » pour visualiser la couverture des ouvrages défensifs et planifier votre attaque.</li>
+        <li>Les positions d’artillerie françaises tirent sur vos unités pendant l’assaut. Les blockhaus, mines et barrages sont placés aléatoirement à chaque nouvelle partie.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Carte et commandes</h2>
+      <ul>
+        <li>Utilisez la molette ou les boutons « + » et « − » pour zoomer, et faites glisser la carte pour la déplacer.</li>
+        <li>Appuyez sur <kbd>P</kbd> ou le bouton « Pause » pour suspendre la partie.</li>
+        <li>L’infanterie peut être déployée hors route ; les chars et side-cars doivent être déployés sur une route.</li>
+        <li>Les lignes pointillées et le cercle jaune indiquent le trajet et l’objectif de l’unité sélectionnée.</li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    if(window.parent!==window)document.querySelector(".back").hidden=true;
+  </script>
+</body>
+</html>
