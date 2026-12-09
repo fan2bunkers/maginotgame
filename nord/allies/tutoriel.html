@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tutoriel — Attaque sur la Ligne Maginot</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #e8eee8;
+      --muted: #b0bdb2;
+      --gold: #e4bd70;
+      --panel: #17211d;
+      --line: #304139;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 32px 18px;
+      background: #101715; color: var(--ink);
+      font: 16px/1.6 Inter, "Segoe UI", sans-serif;
+    }
+    main { width: min(760px, 100%); margin: 0 auto; }
+    header, section {
+      margin-bottom: 16px; padding: 22px;
+      border: 1px solid var(--line); border-radius: 12px;
+      background: linear-gradient(150deg, #1a2622, var(--panel));
+    }
+    h1, h2 { margin-top: 0; color: var(--gold); }
+    h1 { font-size: clamp(24px, 5vw, 34px); }
+    h2 { margin-bottom: 8px; font-size: 19px; }
+    p { margin: 8px 0; }
+    ul, ol { margin: 8px 0 0; padding-left: 24px; }
+    li + li { margin-top: 6px; }
+    a { color: var(--gold); }
+    .back {
+      display: inline-block; padding: 10px 16px; border: 1px solid #c5a35b;
+      border-radius: 7px; background: linear-gradient(135deg, #ebcb7c, #c99d4c);
+      color: #162019; font-weight: 800; text-decoration: none;
+    }
+    .back[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Tutoriel — Attaque sur la Ligne Maginot</h1>
+      <p>Préparez vos défenses, puis résistez aux vagues ennemies pour protéger les villes.</p>
+      <a class="back" href="index.html">Retour au jeu</a>
+    </header>
+    <section>
+      <h2>Déroulement d’une partie</h2>
+      <ol>
+        <li>Choisissez une construction ou une défense dans le panneau de gauche.</li>
+        <li>Cliquez sur un emplacement libre en France, dans un secteur qui n’est ni en cours de capture ni perdu. Les détails de l’élément choisi apparaissent en bas du panneau.</li>
+        <li>Lancez une vague avec le bouton doré, toujours accessible en haut du panneau.</li>
+        <li>Éliminez les ennemis et gagnez de l’argent pour renforcer vos lignes entre les vagues.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Constructions et artillerie</h2>
+      <ul>
+        <li>Les blockhaus et casemates tirent sur les ennemis à portée ; les casemates sont plus puissantes.</li>
+        <li>La casemate d’artillerie inflige 300 dégâts dans un rayon de 100 unités, comme une position d’artillerie. Elle garde son arc frontal et ne tire qu’une fois toutes les 7 secondes. Les batteries ennemies la ciblent en priorité lorsqu’elle est à portée.</li>
+        <li>Vous pouvez déployer jusqu’à trois positions d’artillerie. Leurs frappes infligent 160 dégâts dans un rayon de 100 unités, et chaque position recharge pendant 10 secondes. Elles ont 180 PV et peuvent être détruites par les troupes ou les batteries ennemies.</li>
+        <li>Construisez un observatoire pour 100 fr. Il a une portée de 260 unités : pendant une vague, cliquez dessus puis sur un point dans son rayon pour coordonner toutes les positions d’artillerie prêtes et les faire tirer en même temps.</li>
+        <li>Réparez une fortification endommagée avec le bouton « Réparer » lorsqu’elle est sélectionnée.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Défenses de terrain</h2>
+      <ul>
+        <li>Tracez un fossé en faisant glisser sur la carte ; son prix dépend de sa longueur.</li>
+        <li>Posez les barrages directement sur les routes.</li>
+        <li>Placez des mines sur le terrain pour endommager les ennemis proches.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Unités alliées, déplacements et reconquête</h2>
+      <ul>
+        <li>Achetez une section d’infanterie ou un peloton de chars dans « Troupes alliées », puis déployez-le à plus de 80 unités des villes françaises à défendre. Les chars se déploient et circulent sur les routes.</li>
+        <li>Après son déploiement, sélectionnez une unité puis cliquez sur une position française — ou faites un clic droit — pendant une vague pour la déplacer, même dans un secteur perdu. La Belgique reste inaccessible. Les chars suivent les routes et rejoignent la position demandée depuis la route praticable la plus proche.</li>
+        <li>Les unités sans ordre tirent automatiquement sur les ennemis à portée. Sélectionnez-en une et cliquez sur un ennemi pour lui ordonner de le prendre pour cible ; elle reste concentrée sur cette cible et attend un nouvel ordre si celle-ci est éliminée. Les chars s’arrêtent à portée et tirent sans le rejoindre.</li>
+        <li>Cliquez près de la ville d’un secteur perdu pour ordonner sa reconquête ; le secteur doit être tenu pendant 7 secondes de vague. Le compte à rebours est suspendu entre les vagues. Un clic plus éloigné dans le secteur ne donne qu’un ordre de déplacement. Un secteur reconquis revient avec la moitié de ses PV. Lorsqu’un secteur est perdu, les unités qui s’y trouvent se replient vers un secteur voisin accessible. Si les trois secteurs tombent, la partie est perdue même s’il reste des unités alliées.</li>
+        <li>Les ennemis attaquent les unités alliées proches lorsqu’ils les rencontrent. Gardez vos troupes à l’écart des assaillants.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Carte et commandes</h2>
+      <ul>
+        <li>Utilisez la molette ou les boutons « + » et « − » pour zoomer, et faites glisser la carte pour la déplacer.</li>
+        <li>Appuyez sur <kbd>R</kbd> pour orienter une construction avant sa pose.</li>
+        <li>Appuyez sur <kbd>P</kbd> ou le bouton « Pause » pour suspendre la partie.</li>
+        <li>L’infanterie peut couper à travers les champs ; les chars et les ennemis à roues suivent les routes. Les ennemis peuvent aussi apparaître depuis les secteurs déjà conquis.</li>
+        <li>Les ennemis peuvent capturer chaque ville qu’ils traversent, pas seulement leur destination initiale.</li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    if(window.parent!==window)document.querySelector(".back").hidden=true;
+  </script>
+</body>
+</html>
