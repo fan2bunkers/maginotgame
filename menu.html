@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101715">
+  <title>Attaque sur la Ligne Maginot</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f0eee3;
+      --muted: #c1bdad;
+      --gold: #e4bd70;
+      --line: #c5b88a77;
+    }
+    * { box-sizing: border-box; }
+    body {
+      position: relative;
+      isolation: isolate;
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% 15%, #45503a 0, transparent 50%),
+        linear-gradient(180deg, #1d2722, #0b100f);
+      font: 15px/1.5 Inter, "Segoe UI", sans-serif;
+      transition: background .35s ease;
+    }
+    .screen-background {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: .9;
+      filter: brightness(.72) saturate(.88);
+      pointer-events: none;
+      transition: opacity .35s ease;
+      animation: menu-background-drift 70s ease-in-out infinite alternate;
+    }
+    @keyframes menu-background-drift {
+      from { transform: scale(1.12) translate3d(-5%, -5%, 0); }
+      to { transform: scale(1.12) translate3d(5%, 5%, 0); }
+    }
+    body.front-selection .screen-background { opacity: .96; }
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(90deg, #10151268, #10151220 48%, #10151268), linear-gradient(180deg, #10151238, transparent 55%, #10151280);
+      content: "";
+      pointer-events: none;
+    }
+    button, a { font: inherit; }
+    .splash {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      min-height: 100vh;
+      align-content: center;
+      justify-items: center;
+      gap: 42px;
+      padding: 32px 20px;
+      text-align: center;
+    }
+    h1 {
+      max-width: 1000px;
+      margin: 0;
+      color: #f5f0df;
+      font-size: clamp(36px, 7vw, 78px);
+      font-weight: 850;
+      line-height: 1.05;
+      letter-spacing: -.04em;
+      text-shadow: 0 5px 28px #000b;
+    }
+    .actions { display: grid; width: min(290px, 100%); gap: 12px; }
+    .action {
+      min-height: 50px;
+      padding: 12px 20px;
+      color: var(--ink);
+      background: #101714dc;
+      border: 1px solid #d5cfb080;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .16s ease, border-color .16s ease, transform .16s ease;
+    }
+    .action:hover, .action:focus-visible { background: #344033; border-color: var(--gold); transform: translateY(-2px); outline: none; }
+    .action.primary { color: #1d1b14; background: linear-gradient(135deg, #f1d38d, #c59b50); border-color: #f1d38d; }
+    .action.primary:hover, .action.primary:focus-visible { background: #f5dda4; }
+    .action:disabled { color: #aaa99e; background: #191d1b; border-color: #74756c66; cursor: not-allowed; opacity: .62; }
+    .action:disabled:hover { transform: none; }
+    .menu-footer {
+      position: fixed;
+      z-index: 1;
+      right: 0;
+      bottom: 14px;
+      left: 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      text-shadow: 0 2px 8px #000;
+      pointer-events: none;
+    }
+    dialog {
+      width: min(690px, calc(100% - 28px));
+      max-height: min(88vh, 760px);
+      padding: clamp(18px, 4vw, 30px);
+      color: var(--ink);
+      background: linear-gradient(145deg, #202922f5, #101613f5);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 24px 90px #000c;
+    }
+    dialog::backdrop { background: #050908a8; backdrop-filter: blur(3px); }
+    dialog[open] { animation: appear .18s ease-out; }
+    @keyframes appear { from { opacity: 0; transform: translateY(8px) scale(.99); } }
+    .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+    .dialog-head h2 { margin: 0; font-size: clamp(20px, 4vw, 26px); }
+    .dialog-close, .back-button {
+      color: var(--muted);
+      background: #0e1513;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .dialog-close { width: 36px; height: 36px; font-size: 22px; line-height: 1; }
+    .front-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .front-option {
+      display: grid;
+      min-height: 150px;
+      align-content: center;
+      gap: 12px;
+      padding: 20px;
+      color: var(--ink);
+      text-align: left;
+      background: #111915df;
+      border: 1px solid #b4a77988;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .16s ease, border-color .16s ease, transform .16s ease;
+    }
+    .front-option:hover, .front-option:focus-visible { background: #344033; border-color: var(--gold); transform: translateY(-2px); outline: none; }
+    .front-name { font-size: 19px; font-weight: 800; }
+    .front-cities { color: var(--muted); font-size: 13px; }
+    .faction-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .faction-option {
+      display: grid;
+      min-height: 240px;
+      justify-items: center;
+      align-content: center;
+      gap: 12px;
+      padding: 20px;
+      color: var(--ink);
+      background: #111915df;
+      border: 1px solid #b4a77988;
+      border-radius: 8px;
+      text-align: center;
+      text-decoration: none;
+      transition: background .16s ease, border-color .16s ease, transform .16s ease;
+    }
+    .faction-option:hover, .faction-option:focus-visible { background: #344033; border-color: var(--gold); transform: translateY(-2px); outline: none; }
+    .faction-option.axis { border-top: 3px solid #bd735e; }
+    .faction-option.allies { border-top: 3px solid #8eaf82; }
+    .logo-slot {
+      display: flex;
+      width: 94px;
+      height: 108px;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      background: #e8e4d7;
+      border: 1px solid #ded4b3;
+      border-radius: 48% 48% 42% 42% / 25% 25% 58% 58%;
+      box-shadow: 0 5px 18px #0006;
+    }
+    .logo-slot img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+    .faction-option strong { font-size: 20px; letter-spacing: .12em; }
+    .faction-option small { color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .back-button { margin-top: 18px; padding: 9px 14px; }
+    .settings-dialog { width: min(460px, calc(100% - 28px)); }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #c5b88a44; }
+    .setting-row label { font-weight: 650; }
+    .setting-row input[type="range"] { width: min(210px, 54%); accent-color: var(--gold); }
+    .setting-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: #83c99c; }
+    .music-status { min-height: 20px; margin: 10px 0 0; color: var(--muted); font-size: 12px; }
+    .dialog-action { width: 100%; margin-top: 14px; }
+    @media (max-width: 560px) {
+      .splash { gap: 34px; }
+      .front-options, .faction-options { grid-template-columns: 1fr; }
+      .front-option { min-height: 112px; }
+      .faction-option { min-height: 170px; grid-template-columns: 76px 1fr; justify-items: start; text-align: left; }
+      .logo-slot { width: 66px; height: 78px; grid-row: span 2; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .screen-background { animation: none !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <img class="screen-background" id="screenBackground" src="img_menu.png" alt="">
+  <main class="splash">
+    <h1>Attaque sur la Ligne Maginot</h1>
+    <nav class="actions" aria-label="Menu principal">
+      <button class="action primary" id="playButton" type="button">Jouer</button>
+      <button class="action" id="campaignButton" type="button" disabled>Campagne</button>
+      <button class="action" id="settingsButton" type="button">Paramètres</button>
+    </nav>
+  </main>
+  <footer class="menu-footer">Copyright © Erwan Merlin · Version 0.1</footer>
+  <dialog id="frontDialog" aria-labelledby="front-title">
+    <div class="dialog-head">
+      <h2 id="front-title">Choisissez un front</h2>
+      <button class="dialog-close" type="button" data-close="frontDialog" aria-label="Fermer">×</button>
+    </div>
+    <div class="front-options">
+      <button class="front-option" type="button" data-front="nord">
+        <span class="front-name">Nord de la France</span>
+        <span class="front-cities">Dunkerque · Lille · Maubeuge</span>
+      </button>
+      <button class="front-option" type="button" data-front="ardennes">
+        <span class="front-name">Ardennes</span>
+        <span class="front-cities">Monthermé · Charleville-Mézières · Sedan</span>
+      </button>
+      <button class="front-option" type="button" data-front="sarre">
+        <span class="front-name">Sarre</span>
+        <span class="front-cities">Saint-Avold · Keskastel · Bitche</span>
+      </button>
+    </div>
+  </dialog>
+  <dialog id="factionDialog" aria-labelledby="faction-title">
+    <div class="dialog-head">
+      <h2 id="faction-title">Choisissez votre faction</h2>
+      <button class="dialog-close" type="button" data-close="factionDialog" aria-label="Fermer">×</button>
+    </div>
+    <div class="faction-options">
+      <a class="faction-option axis" id="axisLink">
+        <span class="logo-slot"><img src="axis_logo.webp" alt="Logo de l’Axe"></span>
+        <strong>AXE</strong>
+        <small>Offensive</small>
+      </a>
+      <a class="faction-option allies" id="alliesLink">
+        <span class="logo-slot"><img src="cocarde_allies.webp" alt="Logo des Alliés"></span>
+        <strong>ALLIÉS</strong>
+        <small>Défense</small>
+      </a>
+    </div>
+    <button class="back-button" id="backToFronts" type="button">Retour aux fronts</button>
+  </dialog>
+  <dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-head">
+      <h2 id="settings-title">Paramètres</h2>
+      <button class="dialog-close" type="button" data-close="settingsDialog" aria-label="Fermer">×</button>
+    </div>
+    <div class="setting-row">
+      <label for="musicEnabled">Musique de fond</label>
+      <input id="musicEnabled" type="checkbox" checked>
+    </div>
+    <div class="setting-row">
+      <label for="musicVolume">Volume <span id="volumeValue">30 %</span></label>
+      <input id="musicVolume" type="range" min="0" max="100" value="30">
+    </div>
+    <p class="music-status" id="musicStatus" role="status" aria-live="polite">La musique démarre à votre première interaction.</p>
+    <button class="action dialog-action" type="button" data-close="settingsDialog">Retour</button>
+  </dialog>
+  <audio id="menuMusic" src="musique/mainmenutheme.mp3" preload="auto" loop></audio>
+  <script>
+    const frontDialog=document.getElementById("frontDialog");
+    const factionDialog=document.getElementById("factionDialog");
+    const settingsDialog=document.getElementById("settingsDialog");
+    const menuMusic=document.getElementById("menuMusic");
+    const musicEnabled=document.getElementById("musicEnabled");
+    const musicVolume=document.getElementById("musicVolume");
+    const volumeValue=document.getElementById("volumeValue");
+    const musicStatus=document.getElementById("musicStatus");
+    const axisLink=document.getElementById("axisLink");
+    const alliesLink=document.getElementById("alliesLink");
+    let selectedFront=null;
+    let musicStarted=false;
+
+    document.getElementById("playButton").addEventListener("click",()=>{
+      document.body.classList.add("front-selection");
+      frontDialog.showModal();
+    });
+    document.querySelectorAll("[data-front]").forEach(button=>{
+      button.addEventListener("click",()=>{
+        selectedFront=button.dataset.front;
+        axisLink.href=`${selectedFront}/axis/index.html`;
+        alliesLink.href=`${selectedFront}/allies/index.html`;
+        frontDialog.close();
+        factionDialog.showModal();
+      });
+    });
+    document.getElementById("backToFronts").addEventListener("click",()=>{
+      factionDialog.close();
+      frontDialog.showModal();
+    });
+    document.getElementById("settingsButton").addEventListener("click",()=>settingsDialog.showModal());
+    document.querySelectorAll("[data-close]").forEach(button=>{
+      button.addEventListener("click",()=>document.getElementById(button.dataset.close).close());
+    });
+    function startMusic() {
+      if(!musicEnabled.checked||!menuMusic.paused)return;
+      menuMusic.volume=Number(musicVolume.value)/100;
+      menuMusic.play().then(()=>{
+        musicStarted=true;
+        musicStatus.textContent="Musique activée.";
+      }).catch(error=>{
+        musicStatus.textContent=error.name==="NotAllowedError"?
+          "Cliquez sur la page pour autoriser la lecture de la musique.":
+          `Lecture audio impossible : ${error.message}`;
+      });
+    }
+    musicEnabled.addEventListener("change",()=>{
+      if(musicEnabled.checked){
+        musicStatus.textContent="Musique activée.";
+        startMusic();
+      }else{
+        menuMusic.pause();
+        musicStatus.textContent="Musique coupée.";
+      }
+    });
+    musicVolume.addEventListener("input",()=>{
+      const volume=Number(musicVolume.value);
+      menuMusic.volume=volume/100;
+      volumeValue.textContent=`${volume} %`;
+      if(volume===0){
+        menuMusic.pause();
+        musicStatus.textContent="Musique coupée.";
+      }else if(musicEnabled.checked&&musicStarted&&menuMusic.paused){
+        startMusic();
+      }
+    });
+    document.addEventListener("pointerdown",startMusic);
+    document.addEventListener("keydown",startMusic);
+    menuMusic.addEventListener("error",()=>{
+      musicStatus.textContent="Fichier de musique introuvable ou illisible.";
+    });
+    window.addEventListener("pagehide",()=>menuMusic.pause());
+    startMusic();
+  </script>
+</body>
+</html>
