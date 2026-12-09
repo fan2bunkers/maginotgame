@@ -1,0 +1,1997 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offensive allemande — Sarre</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #e8eee8;
+      --muted: #9ba99e;
+      --panel: #111a19;
+      --panel2: #1a2622;
+      --line: #304139;
+      --gold: #e4bd70;
+      --green: #83c99c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      height: 100vh;
+      overflow: hidden;
+      background: #101715;
+      color: var(--ink);
+      font: 14px/1.4 Inter, "Segoe UI", sans-serif;
+    }
+    button { font: inherit; color: inherit; }
+    .app { display: flex; height: 100%; }
+    aside {
+      z-index: 3;
+      display: flex;
+      flex: 0 0 330px;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+      padding: 18px 16px;
+      background: linear-gradient(165deg, #17211e, #101715 70%);
+      border-right: 1px solid #2a3932;
+      box-shadow: 8px 0 32px #0005;
+    }
+    .brand { display: flex; align-items: center; }
+    h1 { margin: 0; font-size: 16px; letter-spacing: .08em; text-transform: uppercase; }
+    .subtitle { color: var(--muted); font-size: 11px; letter-spacing: .12em; }
+    .tutorial-link { display: inline-block; margin-top: 5px; color: var(--gold); font-size: 11px; }
+    .tutorial-panel { width: min(920px, 100%); height: min(90vh, 900px); grid-template-rows: auto minmax(0, 1fr); gap: 12px; padding: 16px; }
+    .tutorial-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .tutorial-heading h2 { margin: 0; }
+    .tutorial-panel iframe { width: 100%; height: 100%; min-height: 0; border: 1px solid #304139; border-radius: 8px; background: #101715; }
+    .stats { display: grid; grid-template-columns: 1.15fr 1fr .85fr; gap: 7px; }
+    .stat {
+      position: relative;
+      padding: 10px 12px;
+      background: #202c27;
+      border: 1px solid #334239;
+      border-radius: 8px;
+    }
+    .stat small { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .1em; }
+    .stat strong { display: block; margin-top: 2px; color: var(--gold); font-size: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .stat strong.money-gained { animation: money-pulse .48s ease-out; }
+    .money-float {
+      position: absolute; top: 4px; right: 8px; z-index: 1; pointer-events: none;
+      color: #b6f0a2; font-size: 12px; font-weight: 800; text-shadow: 0 2px 5px #101715;
+      animation: money-float .9s ease-out forwards;
+    }
+    @keyframes money-pulse { 50% { color: #fff0a5; transform: scale(1.12); } }
+    @keyframes money-float { to { opacity: 0; transform: translateY(-26px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .stat strong.money-gained, .money-float { animation-duration: .01ms; }
+    }
+    .stat.phase strong { font-size: 14px; }
+    .section-title {
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 2px 0 8px; color: #d3ddd4; font-size: 11px; font-weight: 700;
+      letter-spacing: .13em; text-transform: uppercase;
+    }
+    .section-title span { color: var(--muted); font-size: 10px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+    .build-list { display: grid; gap: 7px; }
+    .build-card {
+      display: grid; grid-template-columns: 46px 1fr auto; align-items: center; gap: 9px;
+      width: 100%; padding: 7px 9px;
+      text-align: left; cursor: pointer;
+      background: #1b2722; border: 1px solid #334139; border-radius: 8px;
+      transition: border-color .15s, background .15s, transform .15s;
+    }
+    .build-card:hover { background: #24352c; border-color: #708b73; transform: translateY(-1px); }
+    .build-card.active { background: #293a2e; border-color: var(--gold); box-shadow: 0 0 0 1px #e4bd7044; }
+    .build-card:disabled { opacity: .42; cursor: not-allowed; transform: none; }
+    .build-icon {
+      position: relative; display: grid; width: 42px; height: 42px; place-items: center;
+      border: 1px solid #62715e; border-radius: 8px;
+      background: radial-gradient(circle at 50% 40%, #596552, #29372d 70%);
+      box-shadow: inset 0 1px #ffffff18, 0 2px 4px #0006;
+    }
+    .build-icon::before { content: ""; width: 21px; height: 15px; border: 2px solid #d5c9a1; border-radius: 4px; background: #777a68; box-shadow: 0 3px #353c32; }
+    .build-icon.double::before { width: 29px; }
+    .build-icon.casement::before { width: 27px; height: 19px; border-radius: 3px 3px 7px 7px; background: #888575; }
+    .build-icon.stg::before { width: 24px; height: 24px; border-radius: 50%; border-color: #dfd4b0; background: #767d6a; }
+    .build-icon.stg i { width: 4px; height: 16px; top: 5px; right: 18px; transform: rotate(45deg); }
+    .build-icon i { position: absolute; width: 7px; height: 3px; right: 7px; top: 19px; border-radius: 2px; background: #1b211c; box-shadow: 0 0 0 1px #d5c9a1; }
+    .build-icon.double i { left: 7px; right: auto; box-shadow: 21px 0 0 #1b211c, 21px 0 0 1px #d5c9a1; }
+    .terrain-symbol::before { border-radius: 2px; background: #82765b; }
+    .terrain-symbol i { display: none; }
+    .terrain-symbol.trench::before { width: 30px; height: 8px; border: 0; background: #5a4530; box-shadow: inset 0 2px #a88d62, 0 2px #34291e; }
+    .terrain-symbol.roadblock::before { width: 28px; height: 8px; border: 1px solid #e4d7b6; background: repeating-linear-gradient(135deg,#9a4f3e 0 5px,#dfc99b 5px 10px); }
+    .terrain-symbol.mine::before { width: 17px; height: 17px; border-radius: 50%; border: 2px solid #d5c9a1; background: radial-gradient(circle,#3c4236 35%,#9c7450 38%); }
+    .build-card img { width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 2px 4px #0009); }
+    .build-name { display: block; font-size: 12px; font-weight: 700; }
+    .build-detail { display: block; color: var(--muted); font-size: 10px; }
+    .build-price { color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .action, .tool-btn {
+      min-height: 36px; padding: 7px 10px;
+      border: 1px solid #3a4b41; border-radius: 7px;
+      background: #223029; cursor: pointer; transition: background .15s, border-color .15s;
+    }
+    .action:hover, .tool-btn:hover { background: #304237; border-color: #6d8b72; }
+    .action.primary { grid-column: 1 / -1; color: #162019; font-weight: 800; border-color: #c5a35b; background: linear-gradient(135deg, #ebcb7c, #c99d4c); }
+    .action.primary:hover { background: #f0d48a; }
+    .wave-launch {
+      position: sticky; top: 0; z-index: 4; flex: 0 0 auto;
+      width: 100%; min-height: 46px; font-size: 15px; letter-spacing: .03em;
+      box-shadow: 0 5px 16px #0007;
+    }
+    .action:disabled { opacity: .5; cursor: not-allowed; }
+    .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .tool-btn { font-size: 12px; }
+    .help, .selected-info {
+      padding: 10px 11px; border: 1px solid #2d3b34; border-radius: 8px;
+      background: #17211d; color: var(--muted); font-size: 11px;
+    }
+    .selected-info { min-height: 62px; color: #d7e0d8; }
+    .selected-info strong { color: var(--gold); }
+    .selection-panel {
+      position: sticky; bottom: -18px; z-index: 3;
+      margin: auto -16px -18px; padding: 12px 16px 18px;
+      border-top: 1px solid #405247;
+      background: linear-gradient(180deg, #17211df2, #101715);
+      box-shadow: 0 -8px 22px #0006;
+    }
+    .selection-panel[hidden] { display: none; }
+    .help b { color: #d4dfd5; }
+    .log { min-height: 45px; color: #b6c1b6; font-size: 11px; }
+    .map-area { position: relative; flex: 1; min-width: 0; overflow: hidden; background: #17211d; }
+    canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+    canvas.panning { cursor: grabbing; }
+    .map-tools {
+      position: absolute; right: 16px; top: 16px; display: flex; align-items: center; gap: 6px;
+      padding: 6px; border: 1px solid #ffffff25; border-radius: 9px;
+      background: #101715d9; backdrop-filter: blur(7px);
+    }
+    .map-tools button { width: 32px; height: 30px; border: 0; border-radius: 5px; background: #26342d; cursor: pointer; }
+    .map-tools button:hover { background: #405344; }
+    .map-tools #pauseBtn { width: auto; min-width: 90px; padding: 0 8px; }
+    .zoom-level { min-width: 48px; color: #dce5dc; text-align: center; font-size: 11px; font-variant-numeric: tabular-nums; }
+    .map-hint {
+      position: absolute; left: 50%; bottom: 15px; transform: translateX(-50%); pointer-events: none;
+      padding: 7px 11px; border: 1px solid #ffffff20; border-radius: 20px;
+      background: #101715c9; color: #dce5dc; font-size: 11px; white-space: nowrap;
+    }
+    .sector-banner {
+      position: absolute; top: 50%; left: 50%; z-index: 2; transform: translate(-50%,-50%);
+      display: none; padding: 18px 26px; border: 1px solid #e6bd70; border-radius: 10px;
+      background: #151714e8; color: #f1d58a; text-align: center; font-size: 18px;
+      font-weight: 800; letter-spacing: .12em; box-shadow: 0 8px 36px #0009; pointer-events: auto;
+    }
+    .sector-banner small { display: block; margin-top: 5px; color: #e4e6d9; font-size: 12px; font-weight: 500; letter-spacing: 0; }
+    .sector-banner button {
+      margin-top: 14px; padding: 8px 16px; border: 1px solid #d5b66f; border-radius: 6px;
+      background: #29372d; color: #f1ead3; font-weight: 700; letter-spacing: 0; cursor: pointer;
+    }
+    .sector-banner button:hover { background: #405344; }
+    .game-menu {
+      position: fixed; inset: 0; z-index: 10; display: grid; place-items: center;
+      padding: 20px; background: #080d0bd9; backdrop-filter: blur(5px);
+    }
+    .game-menu[hidden], .menu-panel[hidden] { display: none; }
+    .menu-panel {
+      display: grid; gap: 16px; width: min(390px, 100%); padding: 24px;
+      border: 1px solid #b8944d; border-radius: 12px;
+      background: linear-gradient(160deg, #1d2b24, #101715);
+      box-shadow: 0 16px 56px #000b;
+    }
+    .menu-panel h2 { margin: 0; color: var(--gold); font-size: 19px; letter-spacing: .08em; text-transform: uppercase; }
+    .menu-panel p { margin: -8px 0 0; color: var(--muted); }
+    .menu-panel .action { min-height: 42px; }
+    .volume-control { display: grid; gap: 8px; color: #d3ddd4; }
+    .volume-control input { width: 100%; accent-color: var(--gold); }
+    .audio-status { min-height: 16px; color: var(--muted); font-size: 11px; }
+    @media (max-width: 760px) {
+      body { overflow: auto; height: 100dvh; }
+      .app { flex-direction: column-reverse; min-height: 100dvh; height: auto; }
+      aside { flex: 0 0 auto; max-height: 48dvh; border-right: 0; border-top: 1px solid #2a3932; padding: 12px; gap: 10px; }
+      .map-area { flex: 1 1 52dvh; min-height: 52dvh; }
+      .build-list { grid-template-columns: 1fr 1fr; }
+      .map-tools { top: 10px; right: 10px; }
+      .map-hint { bottom: 9px; font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <aside>
+      <header class="brand">
+        <div><h1>Offensive allemande</h1><div class="subtitle">CAMP ALLEMAND · SECTEUR DE LA SARRE</div><a class="tutorial-link" id="tutorialLink" href="tutoriel.html" target="_blank" rel="noopener">Lire le tutoriel</a></div>
+      </header>
+      <div class="stats">
+        <div class="stat"><small>Budget</small><strong><span id="money">3 000</span> <small style="display:inline">fr</small></strong></div>
+        <div class="stat"><small>Attaquants</small><strong id="wave">0</strong></div>
+        <div class="stat phase"><small>Phase</small><strong id="phase">Préparation</strong></div>
+      </div>
+      <button class="action primary wave-launch" id="waveBtn">▶ Lancer l’assaut</button>
+      <section>
+        <div class="section-title">Forces d’assaut <span>Unités en zones conquises · artillerie en Allemagne</span></div>
+        <div class="build-list" id="buildList"></div>
+      </section>
+      <section>
+        <div class="section-title">Commandement</div>
+        <div class="controls">
+          <button class="action" id="cancelBtn">✕ Annuler l’ordre</button>
+          <button class="action" id="rangeBtn">◎ Portées : oui</button>
+        </div>
+      </section>
+      <div class="help"><b>Ordres :</b> déployez vos troupes en Allemagne ou dans les zones conquises. Des sections d’infanterie et des pelotons de chars français défendent les villes, se déplacent vers les assaillants proches et tirent sur eux en territoire français. Cliquez sur une unité, puis sur une fortification, une position d’artillerie ou une ville pour lui donner un ordre d’attaque. Clic droit pour donner un ordre à l’unité sélectionnée. Les chars peuvent tirer sur les fortifications et les positions d’artillerie à portée sans les rejoindre ; chars et side-cars restent sur les routes et s’arrêtent au point routier praticable le plus proche de l’objectif. En forêt (zone vert foncé), la portée des constructions et le rayon des mines et frappes d’artillerie sont réduits de 70 %, sauf pour la tourelle STG ; les dégâts restent inchangés. Chaque position détruite rapporte 50 fr. Le cycle alterne entre jour et nuit tous les trois assauts. Si toutes vos troupes sont perdues et qu’il vous reste moins de 100 fr, la campagne se termine. L’assaut commence quand vous le lancez. Molette pour zoomer, glisser pour déplacer la carte, <b>P</b> pour la pause.</div>
+      <div class="log" id="gameLog">Les troupes sont prêtes. Déployez vos unités et désignez leurs objectifs.</div>
+      <section class="selection-panel" id="selectionPanel" hidden>
+        <div class="section-title">Unité sélectionnée</div>
+        <div class="selected-info" id="selectedInfo">Sélectionnez une unité pour lui donner un ordre.</div>
+      </section>
+    </aside>
+    <section class="map-area" aria-label="Carte stratégique">
+      <canvas id="map"></canvas>
+      <div class="map-tools">
+        <button id="zoomOut" aria-label="Dézoomer">−</button><span class="zoom-level" id="zoomText">100 %</span>
+        <button id="zoomIn" aria-label="Zoomer">+</button><button id="centerBtn" aria-label="Recentrer">⌖</button>
+        <button id="pauseBtn" aria-label="Mettre en pause">Ⅱ Pause</button>
+      </div>
+      <div class="map-hint" id="mapHint">Déployez vos troupes en Allemagne puis désignez leurs objectifs</div>
+      <div class="sector-banner" id="sectorBanner"><strong id="sectorBannerTitle">VICTOIRE</strong><small id="sectorBannerMessage">Les villes fortifiées sont tombées.</small><button id="returnMenuBtn" type="button">Retour au menu</button></div>
+    </section>
+  </main>
+  <audio id="backgroundMusic" preload="auto" autoplay></audio>
+  
+  
+  
+  <div class="game-menu" id="gameMenu" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
+    <section class="menu-panel" id="pausePanel">
+      <h2 id="pauseTitle">Pause</h2>
+      <p>L’offensive est suspendue.</p>
+      <label class="volume-control" for="musicVolume">Musique de fond — volume
+        <input id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.35">
+      </label>
+      <div class="audio-status" id="audioStatus">Tentative de démarrage automatique de la musique.</div>
+      <button class="action primary" id="resumeBtn" type="button">▶ Retourner au jeu</button>
+      <button class="action" id="modeMenuBtn" type="button">⌂ Menu principal</button>
+    </section>
+    <section class="menu-panel" id="mainMenuPanel" hidden>
+      <h2 id="mainMenuTitle">Offensive allemande</h2>
+      <p>Campagne de France — la partie est en pause.</p>
+      <button class="action primary" id="menuResumeBtn" type="button">▶ Retourner au jeu</button>
+      <button class="action" id="mainMenuTutorialBtn" type="button">Lire le tutoriel</button>
+      <button class="action" id="newGameBtn" type="button">Nouvelle partie</button>
+      <button class="action" id="modeMenuFromMainBtn" type="button">⌂ Menu principal</button>
+    </section>
+    <section class="menu-panel tutorial-panel" id="tutorialPanel" hidden>
+      <div class="tutorial-heading">
+        <h2 id="tutorialTitle">Tutoriel</h2>
+        <button class="action" id="closeTutorialBtn" type="button">✕ Fermer</button>
+      </div>
+      <iframe src="tutoriel.html" title="Tutoriel — Offensive allemande"></iframe>
+    </section>
+  </div>
+  <script>
+    (() => {
+      "use strict";
+      const W = 1280, H = 720;
+      const ASSET_ROOT="../../ardennes/axis/";
+      const ARTILLERY_POSITION_LIMIT=3;
+      const CITY_CAPTURE_RADIUS=80;
+      const ARTILLERY_EXPLOSION_RADIUS=100;
+      const canvas = document.getElementById("map");
+      const ctx = canvas.getContext("2d");
+      const types = [
+        { id: "poste", name: "Poste de tir", range: 70, price: 70, damage: 9, rate: .75, hp: 85, kind: "simple", targetType: "soldier", sprite: "poste de tir.png" },
+        { id: "blockhaus simple", name: "Blockhaus simple", range: 82, price: 120, damage: 15, rate: .72, hp: 130, kind: "simple", targetType: "all", sprite: "blockhaus simple.png" },
+        { id: "stg", name: "Tourelle démontable STG", range: 72, price: 150, damage: 15, rate: .58, hp: 155, kind: "rotating", targetType: "soldier", sprite: "Untitled 11-16-2026 02-33-40.png" },
+        { id: "blockhaus double", name: "Blockhaus double", range: 96, price: 190, damage: 12, rate: .82, hp: 180, kind: "double", targetType: "all", sprite: "blockhaus double.png" },
+        { id: "casemate simple", name: "Casemate simple", range: 132, price: 280, damage: 32, rate: .95, hp: 280, kind: "simple", sprite: "casemate simple.png" },
+        { id: "casemate double", name: "Casemate double", range: 148, price: 400, damage: 25, rate: .95, hp: 360, kind: "double", sprite: "casemate double.png" },
+        { id: "casemate artillery", name: "Casemate d’artillerie", range: 260, price: 800, damage: 300, rate: 7, hp: 520, kind: "simple", targetType: "all", isArtilleryCasemate: true, blastRadius: ARTILLERY_EXPLOSION_RADIUS, sprite: "casemate artillerie.png" }
+      ];
+      const unitTypes = [
+        {id:"soldier",name:"Section d’infanterie",price:100,hp:90,speed:44,damage:12,range:28,rate:.8,sprite:"enemy soldier.png"},
+        {id:"sidecar",name:"Side-car",price:150,hp:70,speed:76,damage:10,range:30,rate:.7,sprite:"side car.png"},
+        {id:"tank",name:"Peloton de chars",price:300,hp:240,speed:30,damage:34,range:36,rate:1.15,sprite:"tank.png"},
+        {id:"artillery-position",name:"Position d’artillerie",price:450,hp:180,speed:0,damage:160,range:100,rate:10,sprite:"frendly artillery.png",isArtilleryPosition:true}
+      ];
+      const POSITION_DESTROYED_REWARD=50;
+      const MIN_ASSAULT_UNIT_PRICE=Math.min(...unitTypes.filter(type=>!type.isArtilleryPosition).map(type=>type.price));
+      const terrainTypes = [
+        {id:"trench",name:"Fossé antichar",price:60,detail:"Dès 60 fr · 1 fr/unité"},
+        {id:"roadblock",name:"Barrage routier",price:180,detail:"260 PV · pose sur une route"},
+        {id:"mine",name:"Mine",price:50,detail:"Explosion · rayon 58"}
+      ];
+      const sprites = {};
+      types.forEach(type=>{if(type.sprite){sprites[type.id]=new Image();sprites[type.id].src=ASSET_ROOT+type.sprite;}});
+      [
+        ["enemySoldier","enemy soldier.png"],
+        ["enemyTank","tank.png"],
+        ["enemySidecar","side car.png"],
+        ["enemyArtillery","ennemy artillery.png"],
+        ["friendlyArtillery","frendly artillery.png"],
+        ["friendlySoldier","soldat français.png"],
+        ["friendlyTank","char français.png"]
+      ].forEach(([id,src])=>{sprites[id]=new Image();sprites[id].src=ASSET_ROOT+src;});
+      const forestAreas = [
+        [[0,0],[352,0],[364,20],[327,52],[280,128],[237,198],[70,275],[28,180],[42,176],[0,92]],
+        [[1260,100],[1280,116],[1280,420],[1190,430],[1150,390],[1170,300],[1205,220]],
+        [[947,422],[990,451],[1021,430],[1058,458],[1108,445],[1150,430],[1190,470],[1215,547],[1168,600],[1120,668],[1054,720],[760,720],[795,676],[759,650],[800,600],[840,540],[878,485],[897,500]],
+        [[522,314],[566,299],[582,320],[544,341]],
+        [[547,360],[620,379],[592,456],[547,441]],
+        [[438,466],[466,454],[486,499],[458,513]],
+        [[558,522],[610,514],[622,604],[577,612]]
+      ];
+      const roadRoutes = [
+        [[0,228],[55,233],[100,220],[128,234],[176,220],[226,188],[258,168],[286,140],[328,133],[356,89],[420,58],[435,66],[465,58],[534,72],[571,6]],
+        [[299,139],[312,172],[510,221],[496,291],[508,327],[555,305],[562,277]],
+        [[192,230],[192,258],[253,306],[270,344],[287,359],[313,373],[345,380],[372,400],[394,384],[420,400],[440,400],[455,367],[487,360],[508,327]],
+        [[0,620],[73,580],[226,526],[300,450],[350,425],[447,518],[509,530],[556,535],[548,575],[553,611],[595,650],[634,720]],
+        [[350,425],[372,400],[394,384],[420,400],[440,400],[455,367]],
+        [[508,327],[555,305],[562,277],[573,194],[608,256],[640,290],[690,290],[739,328],[785,305],[831,338],[909,305],[955,305],[1006,345],[1063,458],[1108,429],[1152,442],[1152,467],[1202,545],[1280,552]],
+        [[573,194],[608,256],[657,229],[690,165],[696,100],[758,38],[857,0]],
+        [[1001,0],[1001,130],[1041,155],[1041,205],[1012,255],[1025,285],[1006,345]],
+        [[1006,345],[1063,458],[987,633],[1056,720]],
+        [[749,325],[778,384],[847,412],[847,428],[813,468],[805,508],[770,554],[723,648],[667,633],[603,655]],
+        [[509,530],[555,535],[610,520],[639,500],[650,450],[670,410],[680,420]]
+      ];
+      const invasionRoutes=[
+        {name:"route de Saint-Avold",path:[[571,6],[534,72],[465,58],[420,58],[356,89],[328,133],[286,140],[258,168],[226,188],[176,220],[192,230],[192,258],[253,306],[270,344],[287,359],[345,380],[372,400],[350,425],[300,450],[150,320]]},
+        {name:"route de Keskastel",path:[[857,0],[758,38],[696,100],[690,165],[657,229],[608,256],[640,290],[690,290],[739,328],[749,325],[778,384],[847,412],[847,428],[813,468],[805,508],[770,554],[723,648],[667,633],[603,655],[610,580]]},
+        {name:"route de Bitche",path:[[1001,0],[1001,130],[1041,155],[1041,205],[1012,255],[1025,285],[1006,345],[1063,458],[1108,429],[1152,442],[1152,467],[1100,470]]}
+      ];
+      const riverRoutes = [
+        {points:[[0,405],[80,390],[120,385],[150,365],[190,345],[220,390],[270,400],[300,408],[330,415],[350,440],[365,475],[390,515],[420,545],[465,575],[475,545],[485,510],[520,500],[550,490],[580,485]],width:5},
+        {points:[[570,315],[610,345],[640,345],[655,360],[620,380],[615,400],[640,405],[670,410],[680,420],[660,435],[620,445],[600,460],[580,485]],width:4}
+      ];
+      const lakeAreas=[
+        [[240,392],[258,381],[282,377],[306,380],[330,388],[349,402],[343,415],[324,425],[299,431],[274,425],[251,415],[239,403]],
+        [[528,479],[543,462],[566,451],[590,449],[612,454],[631,465],[641,478],[632,492],[611,505],[587,516],[562,519],[542,511],[527,497]]
+      ];
+      const bridgePoints=[[350,433]];
+      const franceFrontier=[[0,58],[44,39],[57,69],[30,112],[71,165],[132,156],[222,190],[247,138],[209,59],[247,39],[301,57],[330,31],[358,31],[394,79],[420,65],[496,108],[512,221],[519,278],[550,280],[572,194],[600,183],[630,201],[608,220],[644,215],[652,244],[690,266],[708,239],[728,241],[749,264],[812,247],[870,261],[872,276],[896,278],[947,206],[988,213],[992,146],[1108,119],[1088,166],[1176,158],[1178,184],[1201,191],[1176,221],[1194,264],[1280,362]];
+      const franceArea=[[0,0],...franceFrontier,[1280,H],[0,H]];
+      const cities = [
+        {id:"saint-avold",name:"SAINT-AVOLD",x:150,y:320,width:140,hp:600,maxHp:600,lost:false},
+        {id:"keskastel",name:"KESKASTEL",x:610,y:580,width:130,hp:600,maxHp:600,lost:false},
+        {id:"bitche",name:"BITCHE",x:1100,y:470,width:100,hp:600,maxHp:600,lost:false}
+      ];
+      const alliedGarrisonSpawns=[
+        {cityId:"saint-avold",unitType:"infantry",x:105,y:355},
+        {cityId:"saint-avold",unitType:"tank",x:253,y:306},
+        {cityId:"keskastel",unitType:"infantry",x:555,y:625},
+        {cityId:"keskastel",unitType:"tank",x:680,y:585},
+        {cityId:"bitche",unitType:"infantry",x:1045,y:515},
+        {cityId:"bitche",unitType:"tank",x:1160,y:500}
+      ];
+      const alliedGarrisonStats={
+        infantry:{maxHp:85,speed:44,damage:8,range:42,rate:1.15},
+        tank:{maxHp:180,speed:30,damage:24,range:54,rate:1.5}
+      };
+      const batterySpots=[[520,340],[580,400],[700,350],[780,420],[860,360],[930,320],[1010,380],[1090,330],[1170,370],[1230,420],[980,500],[1120,550],[1230,620]];
+      let enemyBatteries=[{id:0,x:930,y:320,hp:320,maxHp:320,range:390,cooldown:5,relocation:null,arrival:0}],nextBatteryId=1;
+      let money = 3000, displayedMoney = money, wave = 0, selectedBuild = null, selectedTerrain = null, selectedTower = null, selectedAttacker = null, towers = [], enemies = [], bullets = [];
+      let trenches=[],roadblocks=[],mines=[],terrainDragStart=null,terrainDragEnd=null;
+      let artilleryShells=[], explosions=[],tankShots=[],artilleryMode=false,artilleryPositions=[],selectedArtillery=null,gameOver=false;
+      let alliedDefenders=alliedGarrisonSpawns.map((spawn,id)=>{
+        const [x,y]=spawn.unitType==="tank"?closestRoadPoint([spawn.x,spawn.y]):[spawn.x,spawn.y];
+        return {...spawn,x,y,id,homeX:x,homeY:y,hp:alliedGarrisonStats[spawn.unitType].maxHp,
+          ...alliedGarrisonStats[spawn.unitType],cooldown:0,angle:0,path:null,segment:0,
+          pathTargetId:null,repathCooldown:0};
+      });
+      let spawnQueue = 0, spawnTimer = 0, waveActive = false, routeFailed = false, isNight=false, showRanges = true, preview = null;
+      let paused=false, waveTargetCity=null, waveEntryRoute=null, currentMusicTrack=null, previousMusicTrack=null, musicQueue=[];
+      let scale = 1, offsetX = 0, offsetY = 0, dragging = false, dragStart = null, lastFrame = 0, nextEnemyId = 0;
+      const moneyNode = document.getElementById("money"), waveNode = document.getElementById("wave");
+      const logNode = document.getElementById("gameLog"), infoNode = document.getElementById("selectedInfo");
+      const zoomText = document.getElementById("zoomText"), mapHint = document.getElementById("mapHint");
+      const phaseNode = document.getElementById("phase");
+      const gameMenu=document.getElementById("gameMenu"),pausePanel=document.getElementById("pausePanel"),mainMenuPanel=document.getElementById("mainMenuPanel"),tutorialPanel=document.getElementById("tutorialPanel");
+      let tutorialReturnView="game";
+      const audioStatus=document.getElementById("audioStatus"),musicVolume=document.getElementById("musicVolume");
+      const musicPlayer=document.getElementById("backgroundMusic");
+      const battleMusic=["battle1.mp3","battle2.mp3","battle3.mp3","mainmenutheme.mp3"].map(track=>ASSET_ROOT+"musique/"+track);
+      musicPlayer.preload="auto";musicPlayer.autoplay=true;musicPlayer.loop=false;
+      const fmt = n => Math.round(n).toLocaleString("fr-FR");
+
+      function requestMusicPlayback() {
+        const track=currentMusicTrack;
+        if(!track)return;
+        const playback=musicPlayer.play();
+        if(playback)playback.then(()=>{
+          if(currentMusicTrack!==track)return;
+          audioStatus.textContent="Playlist musicale activée.";
+        }).catch(error=>{
+          if(currentMusicTrack!==track)return;
+          audioStatus.textContent=error.name==="NotAllowedError"?"Le navigateur bloque la lecture automatique; cliquez dans le jeu pour démarrer la musique.":location.protocol==="file:"?"Le navigateur bloque les MP3 ouverts comme fichiers locaux. Lancez lancer_jeu.bat.":`Lecture impossible : ${currentMusicTrack}`;
+        });
+      }
+
+      function playMusic(track) {
+        if(currentMusicTrack===track&&!musicPlayer.paused)return;
+        currentMusicTrack=track;
+        musicPlayer.pause();musicPlayer.src=track;musicPlayer.currentTime=0;
+        musicPlayer.volume=Number(musicVolume.value);musicPlayer.load();
+        requestMusicPlayback();
+      }
+
+      function playBattleMusic() {
+        if(!musicQueue.length){
+          musicQueue=battleMusic.slice();
+          for(let i=musicQueue.length-1;i>0;i--){
+            const j=Math.floor(Math.random()*(i+1));
+            [musicQueue[i],musicQueue[j]]=[musicQueue[j],musicQueue[i]];
+          }
+          if(musicQueue.length>1&&musicQueue[0]===previousMusicTrack)
+            [musicQueue[0],musicQueue[1]]=[musicQueue[1],musicQueue[0]];
+        }
+        const track=musicQueue.shift();
+        previousMusicTrack=track;
+        playMusic(track);
+      }
+
+      function startMusic() {
+        if(currentMusicTrack){
+          if(musicPlayer.paused)requestMusicPlayback();
+          return;
+        }
+        playBattleMusic();
+      }
+
+      function startMusicOnInteraction() {
+        document.removeEventListener("pointerdown",startMusicOnInteraction);
+        document.removeEventListener("keydown",startMusicOnInteraction);
+        startMusic();
+      }
+
+      musicPlayer.addEventListener("ended",playBattleMusic);
+      function showPauseMenu() {
+        paused=true;gameMenu.hidden=false;pausePanel.hidden=false;mainMenuPanel.hidden=true;
+        gameMenu.setAttribute("aria-labelledby","pauseTitle");
+        const pauseButton=document.getElementById("pauseBtn");
+        pauseButton.textContent="▶ Reprendre";pauseButton.setAttribute("aria-label","Reprendre le jeu");
+        document.getElementById("resumeBtn").focus();
+      }
+      function showMainMenu() {
+        paused=true;gameMenu.hidden=false;pausePanel.hidden=true;mainMenuPanel.hidden=false;
+        gameMenu.setAttribute("aria-labelledby","mainMenuTitle");
+        document.getElementById("menuResumeBtn").focus();
+      }
+      function showTutorial() {
+        tutorialReturnView=gameMenu.hidden?"game":mainMenuPanel.hidden?"pause":"main";
+        paused=true;gameMenu.hidden=false;pausePanel.hidden=true;mainMenuPanel.hidden=true;tutorialPanel.hidden=false;
+        gameMenu.setAttribute("aria-labelledby","tutorialTitle");
+        document.getElementById("closeTutorialBtn").focus();
+      }
+      function closeTutorial() {
+        tutorialPanel.hidden=true;
+        if(tutorialReturnView==="game"){resumeGame();return;}
+        gameMenu.hidden=false;
+        if(tutorialReturnView==="main"){
+          pausePanel.hidden=true;mainMenuPanel.hidden=false;
+          gameMenu.setAttribute("aria-labelledby","mainMenuTitle");
+          document.getElementById("menuResumeBtn").focus();
+        }else{
+          pausePanel.hidden=false;mainMenuPanel.hidden=true;
+          gameMenu.setAttribute("aria-labelledby","pauseTitle");
+          document.getElementById("resumeBtn").focus();
+        }
+      }
+      function resumeGame() {
+        paused=false;gameMenu.hidden=true;
+        const pauseButton=document.getElementById("pauseBtn");
+        pauseButton.textContent="Ⅱ Pause";pauseButton.setAttribute("aria-label","Mettre en pause");
+        pauseButton.focus();
+      }
+
+      function resetArtilleryMode() {
+        artilleryMode=false;
+      }
+      function buildCards() {
+        const list = document.getElementById("buildList");
+        unitTypes.forEach(type => {
+          const button = document.createElement("button");
+          button.className = "build-card";
+          button.dataset.id = type.id;
+          const icon=`<img src="${ASSET_ROOT+type.sprite}" alt="">`;
+          const detail=type.isArtilleryPosition?
+            `${type.damage} dégâts · rayon ${ARTILLERY_EXPLOSION_RADIUS} · recharge ${type.rate} s · ${type.hp} PV`:
+            `${type.hp} PV · ${type.damage} dégâts · portée ${type.range}${type.id==="tank"||type.id==="sidecar"?" · déploiement sur route":""}`;
+          button.innerHTML = `${icon}
+            <span><span class="build-name">${type.name}</span><span class="build-detail">${detail}</span></span>
+            <span class="build-price">${fmt(type.price)} fr</span>`;
+          button.addEventListener("click", () => selectBuild(type.id));
+          list.appendChild(button);
+        });
+        updateCards();
+      }
+      function selectBuild(id) {
+        if(gameOver)return;
+        selectedTerrain=null;selectedAttacker=null;selectedArtillery=null;artilleryMode=false;
+        selectedBuild = selectedBuild === id ? null : id;
+        selectedTower = null; updateSelection();
+        const selectedType=unitTypes.find(t=>t.id===selectedBuild);
+        mapHint.textContent=selectedType?(selectedType.isArtilleryPosition?
+          "Placez cette position d’artillerie fixe en Allemagne, hors des zones capturées.":
+          `Déployez ${selectedType.name} en Allemagne ou dans une zone conquise${selectedType.id==="tank"||selectedType.id==="sidecar"?", sur une route":""}.`):"Choisissez une unité à déployer.";
+        updateCards();
+        if(selectedBuild)document.getElementById("selectionPanel").scrollIntoView({block:"end",behavior:"smooth"});
+      }
+      function selectTerrain(id) {
+        if(gameOver)return;
+        selectedBuild=null;selectedTower=null;selectedTerrain=selectedTerrain===id?null:id;
+        resetArtilleryMode();selectedArtillery=null;
+        mapHint.textContent=selectedTerrain==="trench"?"Glissez sur la carte pour tracer un fossé (60 à 360 unités).":
+          selectedTerrain==="roadblock"?"Cliquez sur une route pour y poser un barrage.":
+          selectedTerrain==="mine"?"Cliquez en France pour poser une mine.":"Sélectionnez un ouvrage ou une défense de terrain.";
+        updateSelection();updateCards();
+      }
+      function updateCards() {
+        document.querySelectorAll(".build-card").forEach(button => {
+          if(button.dataset.id){
+            button.classList.toggle("active", button.dataset.id === selectedBuild);
+            const type=unitTypes.find(t => t.id === button.dataset.id);
+            button.disabled = gameOver || money < type.price ||
+              (type.isArtilleryPosition&&artilleryPositions.length>=ARTILLERY_POSITION_LIMIT);
+          }
+        });
+        const previousMoney=displayedMoney;
+        displayedMoney=money;
+        moneyNode.textContent = fmt(money);
+        waveNode.textContent=enemies.length;
+        const assaultButton=document.getElementById("waveBtn");
+        if(!waveActive)assaultButton.textContent="▶ Lancer l’assaut";
+        assaultButton.disabled=gameOver||waveActive||enemies.length===0;
+        if(money>previousMoney)animateMoneyGain(money-previousMoney);
+      }
+      function animateMoneyGain(amount) {
+        moneyNode.classList.remove("money-gained");
+        void moneyNode.offsetWidth;
+        moneyNode.classList.add("money-gained");
+        const reward=document.createElement("span");
+        reward.className="money-float";
+        reward.textContent=`+${fmt(amount)} fr`;
+        moneyNode.parentElement.parentElement.appendChild(reward);
+        reward.addEventListener("animationend",()=>reward.remove(),{once:true});
+      }
+      function updateSelection() {
+        const attacker=enemies.find(unit=>unit.id===selectedAttacker);
+        const artilleryPosition=artilleryPositions.find(position=>position.id===selectedArtillery);
+        const selectedType=unitTypes.find(type=>type.id===selectedBuild);
+        document.getElementById("selectionPanel").hidden=!(attacker||artilleryPosition||selectedType);
+        if(selectedType){
+          const detail=selectedType.isArtilleryPosition?
+            `${selectedType.damage} dégâts · rayon ${ARTILLERY_EXPLOSION_RADIUS} · recharge ${selectedType.rate} s`:
+            `${selectedType.hp} PV · ${selectedType.damage} dégâts · portée ${selectedType.range}`;
+          const deployment=selectedType.isArtilleryPosition?
+            "Placez-la en Allemagne, hors des zones capturées.":
+            "Déployez-la en Allemagne ou dans une zone conquise.";
+          infoNode.innerHTML=`<strong>${selectedType.name}</strong><br>Prix : ${fmt(selectedType.price)} fr<br>${detail}<br>${deployment}`;
+          return;
+        }
+        if(artilleryPosition){
+          infoNode.innerHTML=`<strong>Position d’artillerie</strong><br>PV ${Math.ceil(artilleryPosition.hp)} / ${artilleryPosition.maxHp} · rayon ${Math.round(forestRange(ARTILLERY_EXPLOSION_RADIUS,artilleryPosition.x,artilleryPosition.y,"artillery-position"))} · ${artilleryPosition.cooldown>0?`Recharge : ${Math.ceil(artilleryPosition.cooldown)} s`:"Prête à tirer"}<br>${waveActive?"Cliquez sur la carte pour choisir la cible.":"Les frappes sont disponibles pendant l’assaut."}`;
+          return;
+        }
+        if(!attacker){infoNode.textContent="Sélectionnez une unité pour lui donner un ordre.";return;}
+        const target=attacker.targetKind==="tower"?towers.find(tower=>tower.id===attacker.targetId):
+          attacker.targetKind==="battery"?enemyBatteries.find(battery=>battery.id===attacker.targetId):
+          attacker.targetKind==="city"?cities.find(city=>city.id===attacker.targetId):null;
+        const targetName=!target?null:attacker.targetKind==="tower"?target.type.name:
+          attacker.targetKind==="battery"?"Artillerie française":target.name;
+        const order=target?`Objectif : ${targetName}`:"Aucun ordre";
+        infoNode.innerHTML=`<strong>${unitTypes.find(type=>type.id===attacker.unitType).name}</strong><br>PV ${Math.ceil(attacker.hp)} / ${attacker.maxHp} · ${order}<br>Cliquez sur une fortification ou une ville pour donner un ordre.`;
+      }
+      function resize() {
+        const rect = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+        canvas.width = Math.round(rect.width * dpr); canvas.height = Math.round(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (!offsetX && !offsetY) fitMap();
+      }
+      function fitMap() {
+        const rect = canvas.getBoundingClientRect();
+        scale = Math.min(rect.width / W, rect.height / H) * .96;
+        offsetX = (rect.width - W * scale) / 2;
+        offsetY = (rect.height - H * scale) / 2;
+        updateZoomText();
+      }
+      function updateZoomText() { zoomText.textContent = `${Math.round(scale / Math.min(canvas.clientWidth / W, canvas.clientHeight / H) * 100)} %`; }
+      function screenToWorld(x, y) { return { x: (x - offsetX) / scale, y: (y - offsetY) / scale }; }
+      function zoomAt(x, y, factor) {
+        const old = scale, rect = canvas.getBoundingClientRect();
+        scale = Math.max(.25, Math.min(8, scale * factor));
+        const wx = (x - offsetX) / old, wy = (y - offsetY) / old;
+        offsetX = x - wx * scale; offsetY = y - wy * scale;
+        updateZoomText();
+      }
+      function roundRect(c, x, y, w, h, r) {
+        c.beginPath(); c.roundRect(x, y, w, h, r);
+      }
+      function pointSegmentDistance(x, y, a, b) {
+        const dx=b[0]-a[0],dy=b[1]-a[1],length=dx*dx+dy*dy;
+        const t=length?Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/length)):0;
+        return Math.hypot(x-(a[0]+t*dx),y-(a[1]+t*dy));
+      }
+      function isRoad(x,y) {
+        return roadRoutes.some(route=>route.some((point,i)=>i>0&&pointSegmentDistance(x,y,route[i-1],point)<16));
+      }
+      function isBridge(x,y) {
+        return bridgePoints.some(([bx,by])=>Math.hypot(x-bx,y-by)<17);
+      }
+      function isWater(x,y,allowBridge) {
+        if(allowBridge&&isBridge(x,y))return false;
+        return lakeAreas.some(area=>pointInPolygon(x,y,area))||
+          riverRoutes.some(river=>river.points.some((point,i)=>i>0&&pointSegmentDistance(x,y,river.points[i-1],point)<river.width+2));
+      }
+      function pointInPolygon(x,y,polygon) {
+        let inside=false;
+        for(let i=0,j=polygon.length-1;i<polygon.length;j=i++){
+          const a=polygon[i],b=polygon[j];
+          if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])inside=!inside;
+        }
+        return inside;
+      }
+      function isForest(x,y) { return forestAreas.some(area=>pointInPolygon(x,y,area)); }
+      function forestRange(range,x,y,constructionId) {
+        return isForest(x,y)&&constructionId!=="stg"?range*.3:range;
+      }
+      const forestTrees=[];
+      for(let y=18;y<H;y+=38)for(let x=18;x<W;x+=38){
+        const jitterX=((x*17+y*31)%17)-8,jitterY=((x*29+y*13)%17)-8;
+        if(isForest(x+jitterX,y+jitterY))forestTrees.push([x+jitterX,y+jitterY,2.5+((x+y)%3)]);
+      }
+      function sectorAt(x,y) {
+        return cities.reduce((nearest,city)=>{
+          const distance=Math.hypot(city.x-x,city.y-y);
+          return !nearest||distance<nearest.distance?{city,distance}:nearest;
+        },null).city;
+      }
+      function isSectorActiveAt(x,y) { return !sectorAt(x,y).lost; }
+      function isSectorBuildableAt(x,y) {
+        const sector=sectorAt(x,y);
+        return !sector.lost&&!sector.capturing;
+      }
+      function segmentIntersection(a,b,c,d) {
+        const rx=b[0]-a[0],ry=b[1]-a[1],sx=d[0]-c[0],sy=d[1]-c[1];
+        const denominator=rx*sy-ry*sx;
+        if(Math.abs(denominator)<1e-8)return null;
+        const qx=c[0]-a[0],qy=c[1]-a[1];
+        const t=(qx*sy-qy*sx)/denominator,u=(qx*ry-qy*rx)/denominator;
+        if(t<0||t>1||u<0||u>1)return null;
+        return [a[0]+t*rx,a[1]+t*ry];
+      }
+      function crossesTrench(a,b) {
+        return trenches.some(trench=>{
+          const point=segmentIntersection(a,b,[trench.x1,trench.y1],[trench.x2,trench.y2]);
+          return point&&!isRoad(point[0],point[1]);
+        });
+      }
+      function canBuildAt(x,y) {
+        return pointInPolygon(x,y,franceArea)&&isSectorBuildableAt(x,y)&&!isWater(x,y)&&
+          !towers.some(t=>Math.hypot(t.x-x,t.y-y)<44)&&
+          !alliedDefenders.some(unit=>Math.hypot(unit.x-x,unit.y-y)<40)&&
+          !artilleryPositions.some(position=>Math.hypot(position.x-x,position.y-y)<44)&&
+          !roadblocks.some(block=>Math.hypot(block.x-x,block.y-y)<34)&&
+          !mines.some(mine=>Math.hypot(mine.x-x,mine.y-y)<22)&&
+          !trenches.some(trench=>pointSegmentDistance(x,y,[trench.x1,trench.y1],[trench.x2,trench.y2])<18);
+      }
+      function distanceToFrontier(x,y) {
+        return Math.min(...franceFrontier.slice(1).map((point,i)=>pointSegmentDistance(x,y,franceFrontier[i],point)));
+      }
+      function drawRoads(c) {
+        roadRoutes.forEach(route => {
+          c.beginPath(); route.forEach(([x,y], i) => i ? c.lineTo(x,y) : c.moveTo(x,y));
+          c.lineCap = "round"; c.lineJoin = "round";
+          c.strokeStyle="#746951";c.lineWidth=13;c.stroke();
+          c.strokeStyle="#c9b991";c.lineWidth=8;c.stroke();
+          c.strokeStyle="#e2d6b7";c.lineWidth=1.3;c.setLineDash([10,9]);c.stroke();c.setLineDash([]);
+        });
+      }
+      function drawTerrain(c) {
+        c.save();
+        const land=c.createLinearGradient(0,0,W,H);
+        land.addColorStop(0,"#b8c2a0");land.addColorStop(.42,"#aab995");land.addColorStop(1,"#98ad8d");
+        c.fillStyle=land;c.fillRect(0,0,W,H);
+        c.globalAlpha=.16;c.strokeStyle="#f2edda";c.lineWidth=1;
+        for(let i=0;i<10;i++){
+          c.beginPath();c.ellipse(233+i*5,405+i*4,180+i*12,56+i*7,-.19,0,Math.PI*2);c.stroke();
+          c.beginPath();c.ellipse(1020-i*4,340+i*5,130+i*12,52+i*7,.38,0,Math.PI*2);c.stroke();
+        }
+        c.globalAlpha=.1;c.strokeStyle="#536e56";
+        for(let y=42;y<H;y+=48){
+          c.beginPath();c.moveTo(0,y);c.bezierCurveTo(310,y-26,590,y+26,860,y);
+          c.bezierCurveTo(1030,y-18,1160,y+25,W,y+5);c.stroke();
+        }
+        c.globalAlpha=1;
+        forestAreas.forEach(area=>{
+          c.beginPath();area.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();
+          c.fillStyle="#5c7353";c.fill();
+        });
+        c.globalAlpha=.32;
+        forestTrees.forEach(([x,y,r],i)=>{
+          c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.arc(x-r*.7,y+r*.25,r*.7,0,Math.PI*2);c.arc(x+r*.7,y+r*.25,r*.7,0,Math.PI*2);
+          c.fillStyle=i%3===0?"#829873":"#627d5e";c.fill();
+          c.fillRect(x-.7,y+r*.4,1.4,r*.75);
+        });
+        c.globalAlpha=1;
+        [[78,174,130,38],[42,492,126,40],[142,620,92,28]].forEach(([x,y,w,h],i)=>{
+          c.save();c.translate(x,y);c.rotate(i%2?.13:-.09);c.fillStyle="#d5c59638";c.fillRect(0,0,w,h);
+          c.strokeStyle="#e5dbb655";
+          for(let xx=8;xx<w;xx+=13){c.beginPath();c.moveTo(xx,3);c.lineTo(xx-7,h-3);c.stroke();}
+          c.restore();
+        });
+        c.restore();
+      }
+      function drawAlliedDefender(c,defender) {
+        const health=Math.max(0,defender.hp/defender.maxHp);
+        c.save();c.translate(defender.x,defender.y);c.rotate(defender.angle);
+        const sprite=sprites[defender.unitType==="tank"?"friendlyTank":"friendlySoldier"];
+        c.fillStyle="#174a37cc";c.strokeStyle="#b4f0c3";c.lineWidth=1.5;
+        c.beginPath();c.arc(0,0,defender.unitType==="tank"?19:15,0,Math.PI*2);c.fill();c.stroke();
+        if(sprite&&sprite.complete&&sprite.naturalWidth)c.drawImage(sprite,-27,-27,54,54);
+        else{
+          c.fillStyle="#238657";c.strokeStyle="#b9e8c5";c.lineWidth=2;
+          if(defender.unitType==="tank"){c.beginPath();c.roundRect(-13,-8,26,16,4);c.fill();c.stroke();c.fillRect(0,-2,18,4);}
+          else{c.beginPath();c.arc(0,0,8,0,Math.PI*2);c.fill();c.stroke();}
+        }
+        c.restore();
+        c.fillStyle="#172019";roundRect(c,defender.x-16,defender.y-25,32,4,2);c.fill();
+        c.fillStyle=health>.55?"#81c77a":health>.25?"#e2b65c":"#d65f50";
+        roundRect(c,defender.x-16,defender.y-25,32*health,4,2);c.fill();
+      }
+      function drawRivers(c) {
+        lakeAreas.forEach(area=>{
+          c.beginPath();area.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();
+          c.fillStyle="#85afb4";c.fill();c.strokeStyle="#668e95";c.lineWidth=2;c.stroke();
+        });
+        riverRoutes.forEach(river=>{
+          c.beginPath();river.points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.lineCap="round";c.lineJoin="round";
+          c.strokeStyle="#668e95";c.lineWidth=river.width+6;c.stroke();
+          c.strokeStyle="#85afb4";c.lineWidth=river.width+2;c.stroke();
+          c.strokeStyle="#a9c8c8";c.lineWidth=river.width;c.stroke();
+        });
+      }
+      function drawBridges(c) {
+        bridgePoints.forEach(([x,y])=>{
+          let bestDistance=Infinity,angle=0;
+          roadRoutes.forEach(route=>route.forEach((point,i)=>{
+            if(!i)return;
+            const distance=pointSegmentDistance(x,y,route[i-1],point);
+            if(distance<bestDistance){bestDistance=distance;angle=Math.atan2(point[1]-route[i-1][1],point[0]-route[i-1][0]);}
+          }));
+          c.save();c.translate(x,y);c.rotate(angle);c.fillStyle="#887b5b";c.strokeStyle="#eee1bd";c.lineWidth=2;
+          c.beginPath();c.roundRect(-13,-5,26,10,2);c.fill();c.stroke();
+          c.strokeStyle="#574e3d";c.lineWidth=1;c.beginPath();c.moveTo(-8,-2);c.lineTo(8,-2);c.moveTo(-8,2);c.lineTo(8,2);c.stroke();c.restore();
+        });
+      }
+      function drawFranceBorder(c) {
+        c.save();
+        c.beginPath();c.moveTo(0,0);c.lineTo(W,0);
+        for(let i=franceFrontier.length-1;i>=0;i--)c.lineTo(franceFrontier[i][0],franceFrontier[i][1]);
+        c.closePath();c.fillStyle="#465a5580";c.fill();
+        c.beginPath();franceFrontier.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));
+        c.strokeStyle="#111712";c.lineWidth=3;c.setLineDash([3,7]);c.stroke();c.setLineDash([]);
+        c.fillStyle="#e6e9d8";c.font="700 14px Segoe UI, sans-serif";c.textAlign="center";c.fillText("ALLEMAGNE",1120,95);
+        c.restore();
+      }
+      function drawCityMarkers(c) {
+        cities.forEach(city=>{
+          const {x,y,name,width,hp,maxHp}=city,health=Math.max(0,hp/maxHp),barWidth=width*.66;
+          c.save();
+          if(city.capturing)c.globalAlpha=.6+.4*(.5+.5*Math.sin(performance.now()/220));
+          c.fillStyle="#8e7358";c.beginPath();c.arc(x,y,7,0,Math.PI*2);c.fill();
+          c.fillStyle="#d5c59c";c.beginPath();c.arc(x,y,3,0,Math.PI*2);c.fill();
+          c.fillStyle="#172019";roundRect(c,x-barWidth/2,y-42,barWidth,8,3);c.fill();
+          c.fillStyle=health>.55?"#81c77a":health>.25?"#e2b65c":"#d65f50";roundRect(c,x-barWidth/2,y-42,barWidth*health,8,3);c.fill();
+          c.fillStyle="#f0ead4";c.font="700 8px Segoe UI, sans-serif";c.textAlign="center";c.fillText(`${Math.ceil(hp)} / ${maxHp} PV`,x,y-47);
+          c.fillStyle=city.capturing?"#267b3fee":city.lost?"#235a36ee":"#173b2cee";roundRect(c,x-width/2,y-18,width,28,5);c.fill();
+          c.strokeStyle="#e4bd7088";c.lineWidth=1;roundRect(c,x-width/2,y-18,width,28,5);c.stroke();
+          c.fillStyle=city.lost||city.capturing?"#d9f0d7":"#f1ead3";c.font=city.capturing?"700 8px Segoe UI, sans-serif":city.lost?"700 9px Segoe UI, sans-serif":"700 13px Segoe UI, sans-serif";c.textAlign="center";c.textBaseline="middle";
+          c.fillText(city.capturing?"CAPTURE EN COURS":city.lost?"ZONE CONQUISE":name,x,y-3);c.restore();
+        });
+      }
+      function clipToHalfPlane(polygon,a,b,c) {
+        const clipped=[];
+        for(let i=0;i<polygon.length;i++){
+          const current=polygon[i],previous=polygon[(i+polygon.length-1)%polygon.length];
+          const currentValue=a*current[0]+b*current[1]-c;
+          const previousValue=a*previous[0]+b*previous[1]-c;
+          const currentInside=currentValue<=1e-8,previousInside=previousValue<=1e-8;
+          if(currentInside!==previousInside){
+            const ratio=previousValue/(previousValue-currentValue);
+            clipped.push([previous[0]+(current[0]-previous[0])*ratio,previous[1]+(current[1]-previous[1])*ratio]);
+          }
+          if(currentInside)clipped.push(current);
+        }
+        return clipped;
+      }
+      function sectorPolygon(city) {
+          let cell=franceArea.slice();
+          cities.filter(other=>other!==city).forEach(other=>{
+            const a=2*(other.x-city.x),b=2*(other.y-city.y);
+            const limit=other.x*other.x+other.y*other.y-city.x*city.x-city.y*city.y;
+            cell=clipToHalfPlane(cell,a,b,limit);
+          });
+          return cell;
+      }
+      function drawLostSectors(c) {
+        cities.filter(city=>city.lost).forEach(city=>{
+          const cell=sectorPolygon(city);
+          if(cell.length<3)return;
+          c.save();c.beginPath();cell.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));
+          c.closePath();c.fillStyle="#3f9f5280";c.fill();c.restore();
+        });
+      }
+      function drawCaptureSectors(c) {
+        cities.filter(city=>!city.lost&&city.capturing).forEach(city=>{
+          const cell=sectorPolygon(city);
+          if(cell.length<3)return;
+          c.save();c.globalAlpha=.22+.38*(.5+.5*Math.sin(performance.now()/220));
+          c.beginPath();cell.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();
+          c.fillStyle="#48cf5b";c.fill();c.strokeStyle="#a5ff91";c.lineWidth=4;c.stroke();c.restore();
+        });
+      }
+      function drawNightOverlay(c) {
+        if(!isNight)return;
+        c.save();c.fillStyle="#101b3b66";c.fillRect(0,0,W,H);
+        [[72,55,1],[190,48,1.3],[482,71,.9],[720,38,1.2],[942,116,1],[1180,52,1.4],[344,282,.9],[1040,380,1.2],[167,510,1]].forEach(([x,y,r])=>{
+          c.fillStyle="#f1e8c1aa";c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();
+        });
+        c.fillStyle="#eee6c5";c.beginPath();c.arc(1160,96,12,0,Math.PI*2);c.fill();
+        c.fillStyle="#8791a0";c.beginPath();c.arc(1165,91,11,0,Math.PI*2);c.fill();
+        c.restore();
+      }
+      function drawEnemyBattery(c,battery) {
+        let x=battery.x,y=battery.y,alpha=1;
+        if(battery.relocation){
+          const progress=Math.min(1,battery.relocation.elapsed/battery.relocation.duration);
+          if(progress<.5){x=battery.relocation.from.x;y=battery.relocation.from.y;alpha=1-progress*2;}
+          else{ x=battery.relocation.to.x;y=battery.relocation.to.y;alpha=(progress-.5)*2; }
+        }
+        const hp=battery.hp/battery.maxHp;
+        c.save();c.globalAlpha*=alpha;c.translate(x,y);
+        const sprite=sprites.enemyArtillery;
+        if(sprite&&sprite.complete&&sprite.naturalWidth)c.drawImage(sprite,-24,-24,48,48);
+        else{
+          c.fillStyle="#3d3430";c.strokeStyle="#d8c6a0";c.lineWidth=2;
+          c.beginPath();c.ellipse(0,0,23,17,0,0,Math.PI*2);c.fill();c.stroke();
+          c.fillStyle="#665b50";c.beginPath();c.arc(0,0,10,0,Math.PI*2);c.fill();c.stroke();
+          c.rotate(Math.PI);c.fillStyle="#382f29";c.fillRect(2,-4,25,8);c.fillStyle="#c1b092";c.fillRect(22,-2,7,4);c.rotate(-Math.PI);
+        }
+        c.fillStyle="#172019";roundRect(c,-21,-29,42,5,2);c.fill();
+        c.fillStyle=hp>.5?"#c36e5c":"#df9f54";roundRect(c,-21,-29,42*hp,5,2);c.fill();
+        c.fillStyle="#f4ded1";c.font="700 9px Segoe UI, sans-serif";c.textAlign="center";c.fillText("ARTILLERIE FRANÇAISE",0,-34);
+        if(battery.arrival>=0){
+          c.globalAlpha=Math.max(0,1-battery.arrival/.8);c.strokeStyle="#ffcc78";c.lineWidth=2;
+          c.beginPath();c.arc(0,0,24+26*battery.arrival/.8,0,Math.PI*2);c.stroke();
+        }
+        c.restore();
+      }
+      function drawArtilleryPosition(c,position,alpha) {
+        c.save();c.globalAlpha*=alpha;c.translate(position.x,position.y);
+        const sprite=sprites.friendlyArtillery;
+        if(sprite&&sprite.complete&&sprite.naturalWidth)c.drawImage(sprite,-24,-24,48,48);
+        else{
+          c.fillStyle="#766d5c";c.strokeStyle="#f1d7a1";c.lineWidth=2;
+          c.beginPath();c.arc(0,0,17,0,Math.PI*2);c.fill();c.stroke();
+          c.fillStyle="#40372d";c.beginPath();c.arc(0,0,9,0,Math.PI*2);c.fill();
+          c.rotate(-Math.PI/4);c.fillStyle="#302b24";c.fillRect(1,-3,24,6);
+          c.fillStyle="#d2c19a";c.fillRect(21,-2,7,4);c.rotate(Math.PI/4);
+        }
+        const reload=Math.max(0,Math.min(1,position.cooldown/10));
+        if(reload>0){c.strokeStyle="#d58c64";c.lineWidth=3;c.beginPath();c.arc(0,0,22,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-reload));c.stroke();}
+        if(position.id===selectedArtillery){c.strokeStyle="#fff0a5";c.lineWidth=2;c.setLineDash([4,3]);c.beginPath();c.arc(0,0,27,0,Math.PI*2);c.stroke();}
+        const health=Math.max(0,position.hp/position.maxHp);
+        c.fillStyle="#172019";roundRect(c,-18,24,36,5,2);c.fill();
+        c.fillStyle=health>.55?"#81c77a":health>.25?"#e2b65c":"#d65f50";roundRect(c,-18,24,36*health,5,2);c.fill();
+        c.fillStyle="#fff0d3";c.font="700 9px Segoe UI, sans-serif";c.textAlign="center";
+        c.fillText(position.cooldown>0?`${Math.ceil(position.cooldown)} s`:"PRÊTE",0,-29);
+        c.restore();
+      }
+      function drawTrenches(c) {
+        trenches.forEach(trench=>{
+          const dx=trench.x2-trench.x1,dy=trench.y2-trench.y1,length=Math.hypot(dx,dy),steps=Math.ceil(length/5);
+          const strokes=[["#382c20",13],["#806543",8],["#baa276",1.5]];
+          strokes.forEach(([color,width])=>{
+            c.beginPath();let drawing=false;
+            for(let i=0;i<steps;i++){
+              const a=i/steps,b=(i+1)/steps,m=(a+b)/2;
+              if(isRoad(trench.x1+dx*m,trench.y1+dy*m)){drawing=false;continue;}
+              if(!drawing){c.moveTo(trench.x1+dx*a,trench.y1+dy*a);drawing=true;}
+              c.lineTo(trench.x1+dx*b,trench.y1+dy*b);
+            }
+            c.strokeStyle=color;c.lineWidth=width;c.lineCap="round";c.stroke();
+          });
+        });
+      }
+      function drawRoadblocks(c) {
+        roadblocks.forEach(block=>{
+          c.save();c.translate(block.x,block.y);c.rotate(block.angle);
+          c.fillStyle="#352c23";c.strokeStyle="#e0cfaa";c.lineWidth=2;
+          c.beginPath();c.roundRect(-20,-6,40,12,2);c.fill();c.stroke();
+          c.strokeStyle="#bb664b";c.lineWidth=4;c.beginPath();c.moveTo(-16,-4);c.lineTo(16,4);c.moveTo(-16,4);c.lineTo(16,-4);c.stroke();
+          c.restore();
+          const health=Math.max(0,block.hp/block.maxHp);
+          c.fillStyle="#172019";roundRect(c,block.x-20,block.y-18,40,5,2);c.fill();
+          c.fillStyle=health>.55?"#81c77a":health>.25?"#e2b65c":"#d65f50";roundRect(c,block.x-20,block.y-18,40*health,5,2);c.fill();
+        });
+      }
+      function drawMines(c) {
+        mines.forEach(mine=>{
+          c.save();c.translate(mine.x,mine.y);c.fillStyle="#302a21";c.strokeStyle="#dfbd79";c.lineWidth=2;
+          c.beginPath();c.arc(0,0,8,0,Math.PI*2);c.fill();c.stroke();
+          c.strokeStyle="#eee0bf";c.lineWidth=1;c.beginPath();c.moveTo(-5,-5);c.lineTo(5,5);c.moveTo(5,-5);c.lineTo(-5,5);c.stroke();c.restore();
+        });
+      }
+      function drawExplosions(c) {
+        explosions.forEach(explosion=>{
+          const progress=1-explosion.life/explosion.maxLife,radius=explosion.radius*progress;
+          c.save();c.globalAlpha=Math.max(0,explosion.life/explosion.maxLife);
+          c.fillStyle="#edb65f66";c.strokeStyle="#ffdf91";c.lineWidth=3;
+          c.beginPath();c.arc(explosion.x,explosion.y,radius,0,Math.PI*2);c.fill();c.stroke();
+          c.fillStyle="#f8d48a";c.beginPath();c.arc(explosion.x,explosion.y,Math.max(3,10*(1-progress)),0,Math.PI*2);c.fill();
+          if(explosion.debris)explosion.debris.forEach(piece=>{
+            const elapsed=progress*explosion.maxLife,distance=piece.speed*elapsed;
+            c.save();c.translate(explosion.x+Math.cos(piece.angle)*distance,explosion.y+Math.sin(piece.angle)*distance+28*elapsed*elapsed);
+            c.rotate(piece.rotation+piece.spin*elapsed);c.fillStyle=piece.color;c.fillRect(-piece.size/2,-piece.size/2,piece.size,piece.size);c.restore();
+          });
+          c.restore();
+        });
+      }
+      function addTankShot(unit,target) {
+        tankShots.push({x:unit.x,y:unit.y,targetX:target.x,targetY:target.y,life:.28,maxLife:.28});
+      }
+      function drawTankShots(c) {
+        tankShots.forEach(shot=>{
+          const progress=1-shot.life/shot.maxLife;
+          const x=shot.x+(shot.targetX-shot.x)*progress,y=shot.y+(shot.targetY-shot.y)*progress;
+          c.save();c.globalAlpha=Math.min(1,shot.life/.12);c.strokeStyle="#ffe28a";c.lineWidth=2.5;
+          c.shadowColor="#ffba58";c.shadowBlur=8;c.beginPath();c.moveTo(shot.x,shot.y);c.lineTo(x,y);c.stroke();
+          c.fillStyle="#fff3b0";c.beginPath();c.arc(x,y,2.5,0,Math.PI*2);c.fill();
+          if(progress<.2){c.globalAlpha=1-progress/.2;c.beginPath();c.arc(shot.x,shot.y,3+(1-progress/.2)*4,0,Math.PI*2);c.fill();}
+          if(progress>.82){c.globalAlpha=(progress-.82)/.18;c.strokeStyle="#f58b52";c.beginPath();c.arc(shot.targetX,shot.targetY,2+(progress-.82)*18,0,Math.PI*2);c.stroke();}
+          c.restore();
+        });
+      }
+      function addDestructionEffect(x,y,size) {
+        const colors=["#776b55","#a39472","#4d4a3e","#c7a969"];
+        const debris=Array.from({length:10},()=>({
+          angle:Math.random()*Math.PI*2,speed:25+Math.random()*65,size:2+Math.random()*4,
+          rotation:Math.random()*Math.PI,spin:(Math.random()-.5)*12,color:colors[Math.floor(Math.random()*colors.length)]
+        }));
+        explosions.push({x,y,life:.85,maxLife:.85,radius:size||34,debris});
+      }
+      function drawBase(c) {
+        drawTerrain(c);drawLostSectors(c);drawCaptureSectors(c);drawRivers(c);drawRoads(c);drawTrenches(c);drawBridges(c);drawFranceBorder(c);drawCityMarkers(c);
+      }
+      function crossesWater(a,b) {
+        const distance=Math.hypot(b[0]-a[0],b[1]-a[1]),steps=Math.ceil(distance/5);
+        for(let i=0;i<=steps;i++){
+          const t=steps?i/steps:0;
+          if(isWater(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,true))return true;
+        }
+        return false;
+      }
+      function closestRoadPoint(point,maxDistance=Infinity) {
+        let closest=null,bestDistance=Infinity;
+        roadRoutes.forEach(route=>route.forEach((end,index)=>{
+          if(!index)return;
+          const start=route[index-1],dx=end[0]-start[0],dy=end[1]-start[1],length=dx*dx+dy*dy;
+          const ratio=length?Math.max(0,Math.min(1,((point[0]-start[0])*dx+(point[1]-start[1])*dy)/length)):0;
+          const candidate=[start[0]+dx*ratio,start[1]+dy*ratio];
+          const distance=Math.hypot(point[0]-candidate[0],point[1]-candidate[1]);
+          if(distance>=bestDistance||distance>maxDistance||crossesWater(point,candidate)||crossesTrench(point,candidate))return;
+          closest=candidate;bestDistance=distance;
+        }));
+        return closest;
+      }
+      function pathStaysOnRoad(path) {
+        for(let i=1;i<path.length;i++){
+          const [x1,y1]=path[i-1],[x2,y2]=path[i],distance=Math.hypot(x2-x1,y2-y1),steps=Math.ceil(distance/4);
+          for(let step=0;step<=steps;step++){
+            const ratio=steps?step/steps:0;
+            if(!isRoad(x1+(x2-x1)*ratio,y1+(y2-y1)*ratio))return false;
+          }
+        }
+        return true;
+      }
+      function findOrderRoute(start,goal,unitType,fieldShortcut,maxGoalDistance=Infinity) {
+        if(unitType!=="tank"&&unitType!=="sidecar")return findRoute(start,goal,unitType,fieldShortcut);
+        const roadStart=closestRoadPoint(start),roadGoal=closestRoadPoint(goal,maxGoalDistance);
+        if(!roadStart||!roadGoal)return null;
+        const roadPath=findRoute(roadStart,roadGoal,unitType,false);
+        if(!roadPath)return null;
+        const path=[start];
+        if(Math.hypot(start[0]-roadStart[0],start[1]-roadStart[1])>1)path.push(roadStart);
+        path.push(...roadPath.slice(1));
+        return pathStaysOnRoad(path)?path:null;
+      }
+      function orderApproachDistance(unit,targetKind) {
+        if(targetKind==="city")return CITY_CAPTURE_RADIUS;
+        if(targetKind==="tower"||targetKind==="battery")return unit.attackRange+8;
+        return Infinity;
+      }
+      function findAlliedDefenderRoute(start,goal,unitType,maxGoalDistance=Infinity) {
+        if(unitType!=="tank")return findRoute(start,goal,"infantry",true);
+        const roadStart=closestRoadPoint(start),roadGoal=closestRoadPoint(goal,maxGoalDistance);
+        if(!roadStart||!roadGoal)return null;
+        const roadPath=findRoute(roadStart,roadGoal,"tank",false);
+        if(!roadPath)return null;
+        const path=[start];
+        if(Math.hypot(start[0]-roadStart[0],start[1]-roadStart[1])>1)path.push(roadStart);
+        path.push(...roadPath.slice(1));
+        return pathStaysOnRoad(path)?path:null;
+      }
+      function findRoute(start,goal,unitType,fieldShortcut) {
+        const step=8,cols=Math.ceil(W/step)+1,rows=Math.ceil(H/step)+1,count=cols*rows;
+        const id=(x,y)=>y*cols+x, point=n=>[(n%cols)*step,Math.floor(n/cols)*step];
+        const sx=Math.max(0,Math.min(cols-1,Math.round(start[0]/step)));
+        const sy=Math.max(0,Math.min(rows-1,Math.round(start[1]/step)));
+        const gx=Math.max(0,Math.min(cols-1,Math.round(goal[0]/step)));
+        const gy=Math.max(0,Math.min(rows-1,Math.round(goal[1]/step)));
+        const first=id(sx,sy),last=id(gx,gy);
+        const roadOnly=unitType==="tank"||unitType==="sidecar";
+        if(first===last){
+          const directPath=[start,goal];
+          return !roadOnly||pathStaysOnRoad(directPath)?directPath:null;
+        }
+        const costs=new Float64Array(count),parents=new Int32Array(count),closed=new Uint8Array(count);
+        const allowOutsideStart=!pointInPolygon(start[0],start[1],franceArea);
+        costs.fill(Infinity);parents.fill(-1);costs[first]=0;
+        const heap=[];
+        const heuristic=n=>{const p=point(n);return Math.hypot(p[0]-goal[0],p[1]-goal[1])*.72;};
+        const push=(node,priority)=>{
+          let i=heap.length;heap.push([node,priority]);
+          while(i>0){const parent=(i-1)>>1;if(heap[parent][1]<=priority)break;heap[i]=heap[parent];i=parent;}
+          heap[i]=[node,priority];
+        };
+        const pop=()=>{
+          const top=heap[0],tail=heap.pop();
+          if(heap.length){let i=0;while(true){let child=i*2+1;if(child>=heap.length)break;if(child+1<heap.length&&heap[child+1][1]<heap[child][1])child++;
+            if(heap[child][1]>=tail[1])break;heap[i]=heap[child];i=child;}heap[i]=tail;}
+          return top[0];
+        };
+        push(first,heuristic(first));
+        const directions=[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]];
+        while(heap.length){
+          const current=pop();if(closed[current])continue;
+          if(current===last)break;closed[current]=1;
+          const p=point(current),x=current%cols,y=Math.floor(current/cols);
+          for(const [dx,dy] of directions){
+            const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=cols||ny>=rows)continue;
+            const next=id(nx,ny);if(closed[next])continue;
+            const q=point(next);
+            const insideFrance=pointInPolygon(q[0],q[1],franceArea);
+            if((!insideFrance&&!allowOutsideStart)||crossesWater(p,q)||crossesTrench(p,q))continue;
+            const middle=[(p[0]+q[0])/2,(p[1]+q[1])/2];
+            const road=isRoad(middle[0],middle[1]);
+            if(roadOnly){
+              let followsRoad=true;
+              for(const t of [0,.2,.4,.6,.8,1])if(!isRoad(p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t)){followsRoad=false;break;}
+              if(!followsRoad)continue;
+            }
+            const terrainCost=roadOnly ? .78 : fieldShortcut ? (road ? 1.12 : .84) : (road ? .78 : 1.12);
+            const candidate=costs[current]+Math.hypot(dx,dy)*step*terrainCost;
+            if(candidate>=costs[next])continue;
+            costs[next]=candidate;parents[next]=current;push(next,candidate+heuristic(next));
+          }
+        }
+        if(first!==last&&parents[last]===-1)return null;
+        const path=[];for(let n=last;n!==-1;n=parents[n]){path.push(point(n));if(n===first)break;}
+        path.reverse();path[0]=start;path[path.length-1]=goal;
+        if(roadOnly&&!pathStaysOnRoad(path))return null;
+        return path;
+      }
+      function angleAllowed(tower, angle) {
+        if (tower.type.kind==="rotating"||tower.type.kind==="artillery") return true;
+        const delta = Math.atan2(Math.sin(angle-tower.angle), Math.cos(angle-tower.angle));
+        const within = Math.abs(delta) <= (tower.type.kind === "double" ? .62 : .78);
+        if (tower.type.kind === "simple") return within;
+        const back = Math.abs(Math.atan2(Math.sin(angle-tower.angle-Math.PI), Math.cos(angle-tower.angle-Math.PI)));
+        return within || back <= .62;
+      }
+      function drawRangeOn(c,tower,alpha) {
+        const r=forestRange(tower.type.range,tower.x,tower.y,tower.type.id); c.save(); c.globalAlpha=alpha; c.fillStyle="#e8cd80"; c.strokeStyle="#f2d991"; c.lineWidth=1.5;
+        if(tower.type.kind==="rotating"||tower.type.kind==="artillery"){c.beginPath();c.arc(tower.x,tower.y,r,0,Math.PI*2);c.fill();c.stroke();}
+        else {const half=tower.type.kind==="double"?.62:.78; const arcs=[tower.angle]; if(tower.type.kind==="double")arcs.push(tower.angle+Math.PI);
+          arcs.forEach(a=>{c.beginPath();c.moveTo(tower.x,tower.y);c.arc(tower.x,tower.y,r,a-half,a+half);c.closePath();c.fill();c.stroke();});}
+        c.restore();
+      }
+      function drawTowerOn(c,t) {
+        c.save();c.translate(t.x,t.y);c.shadowColor="#18201988";c.shadowBlur=9;c.shadowOffsetY=3;
+        c.fillStyle="#6a715f";c.strokeStyle="#d5c79e";c.lineWidth=2;c.beginPath();c.ellipse(0,1,24,20,0,0,Math.PI*2);c.fill();c.stroke();
+        c.shadowBlur=0;c.shadowOffsetY=0;c.rotate(t.angle);
+        const sprite=sprites[t.type.id];
+        if(sprite&&sprite.complete&&sprite.naturalWidth){
+          c.drawImage(sprite,-22,-22,44,44);
+        }else if(t.type.kind==="rotating"){
+          c.fillStyle="#737968";c.strokeStyle="#e0d4ae";c.lineWidth=2;c.beginPath();c.arc(0,0,13,0,Math.PI*2);c.fill();c.stroke();
+          c.fillStyle="#302b24";c.fillRect(2,-3,20,6);c.fillStyle="#d3c4a0";c.fillRect(18,-2,7,4);
+          c.fillStyle="#aba183";c.beginPath();c.arc(-3,0,3,0,Math.PI*2);c.fill();
+        }else if(t.type.id==="poste"){
+          c.fillStyle="#8b8068";c.strokeStyle="#e0d4ae";c.lineWidth=2;c.beginPath();c.roundRect(-14,-11,28,22,4);c.fill();c.stroke();
+          c.fillStyle="#282d26";c.fillRect(7,-4,12,8);c.strokeStyle="#d8caa3";c.strokeRect(7,-4,12,8);
+          c.fillStyle="#b9ac89";c.beginPath();c.arc(-5,5,3,0,Math.PI*2);c.fill();
+        }else{
+          const casemate=t.type.id.indexOf("casemate")===0,double=t.type.kind==="double";
+          c.fillStyle=casemate?"#827d6a":"#737968";c.strokeStyle="#e0d4ae";c.lineWidth=2;
+          c.beginPath();c.moveTo(-17,-12);c.lineTo(11,-12);c.lineTo(19,-6);c.lineTo(19,8);c.lineTo(12,14);c.lineTo(-16,14);c.lineTo(-20,8);c.lineTo(-20,-7);c.closePath();c.fill();c.stroke();
+          c.fillStyle=casemate?"#9b9278":"#858a74";c.beginPath();c.moveTo(-13,-10);c.lineTo(9,-10);c.lineTo(15,-5);c.lineTo(15,1);c.lineTo(-13,1);c.closePath();c.fill();
+          c.fillStyle="#252c25";c.fillRect(12,-5,9,7);c.strokeStyle="#e0d4ae";c.lineWidth=1.5;c.strokeRect(12,-5,9,7);
+          if(double){c.fillStyle="#252c25";c.fillRect(-21,-5,9,7);c.strokeStyle="#e0d4ae";c.strokeRect(-21,-5,9,7);}
+          c.fillStyle="#bcb08c";c.beginPath();c.arc(-3,6,3,0,Math.PI*2);c.fill();
+        }
+        if(t.type.isArtilleryCasemate){
+          c.fillStyle="#302b24";c.beginPath();c.arc(2,0,7,0,Math.PI*2);c.fill();
+          c.fillStyle="#302b24";c.fillRect(4,-3,26,6);
+          c.fillStyle="#d3c4a0";c.fillRect(27,-2,5,4);
+        }
+        c.rotate(-t.angle);
+        const health=Math.max(0,t.hp/t.maxHp),barW=36;
+        c.fillStyle="#172019";roundRect(c,-barW/2,-31,barW,5,2);c.fill();
+        c.fillStyle=health>.55?"#81c77a":health>.25?"#e2b65c":"#d65f50";roundRect(c,-barW/2,-31,barW*health,5,2);c.fill();
+        if(t.id===selectedTower){c.strokeStyle="#fff0a5";c.lineWidth=2;c.setLineDash([4,3]);c.beginPath();c.arc(0,0,25,0,Math.PI*2);c.stroke();}
+        c.restore();
+      }
+      function drawEnemyOn(c,e) {
+        const health=Math.max(0,e.hp/e.maxHp);
+        const next=e.path&&e.path.length?e.path[Math.min(e.segment+1,e.path.length-1)]:[e.x,e.y];
+        const heading=Math.atan2(next[1]-e.y,next[0]-e.x);
+        if(e.id===selectedAttacker){
+          c.save();c.strokeStyle="#ffe28a";c.fillStyle="#ffe28a";c.lineWidth=2;c.setLineDash([6,5]);
+          c.beginPath();c.moveTo(e.x,e.y);
+          if(e.path)for(let i=e.segment+1;i<e.path.length;i++)c.lineTo(e.path[i][0],e.path[i][1]);
+          c.stroke();c.setLineDash([]);
+          if(e.path&&e.path.length>1){
+            const goal=e.path[e.path.length-1];c.beginPath();c.arc(goal[0],goal[1],8,0,Math.PI*2);c.stroke();
+          }
+          c.beginPath();c.arc(e.x,e.y,31,0,Math.PI*2);c.stroke();c.restore();
+        }
+        c.save();c.translate(e.x,e.y);c.rotate(heading);c.shadowColor="#0009";c.shadowBlur=6;
+        c.fillStyle=health<.35?"#b65345":"#934b3e";c.strokeStyle="#f0d7b6";c.lineWidth=1.5;
+        const sprite=sprites[e.unitType==="tank"?"enemyTank":e.unitType==="sidecar"?"enemySidecar":"enemySoldier"];
+        if(sprite&&sprite.complete&&sprite.naturalWidth){
+          c.drawImage(sprite,-28,-28,56,56);
+        }else if(e.unitType==="tank"){
+          c.beginPath();c.roundRect(-11,-7,22,14,4);c.fill();c.stroke();c.shadowBlur=0;
+          c.fillStyle="#bf8d64";c.beginPath();c.roundRect(-5,-5,10,10,3);c.fill();
+          c.fillStyle="#332b24";c.fillRect(-12,-9,24,3);c.fillRect(-12,6,24,3);
+          c.fillStyle="#29241e";c.fillRect(1,-2,13,4);c.fillStyle="#d4b989";c.fillRect(11,-1,5,2);
+        }else if(e.unitType==="sidecar"){
+          c.fillStyle="#282b26";c.beginPath();c.arc(-6,5,5,0,Math.PI*2);c.arc(8,5,5,0,Math.PI*2);c.fill();
+          c.fillStyle="#934b3e";c.strokeStyle="#f0d7b6";c.lineWidth=1.5;
+          c.beginPath();c.roundRect(-13,-4,23,9,3);c.fill();c.stroke();
+          c.fillStyle="#d9c9a9";c.beginPath();c.arc(0,-8,3,0,Math.PI*2);c.fill();
+        }else{
+          c.beginPath();c.arc(0,0,5,0,Math.PI*2);c.fill();c.stroke();c.shadowBlur=0;
+          c.fillStyle="#d9c9a9";c.beginPath();c.arc(0,-7,3.2,0,Math.PI*2);c.fill();
+          c.strokeStyle="#37362e";c.lineWidth=2;c.beginPath();c.moveTo(-2,4);c.lineTo(-4,9);c.moveTo(2,4);c.lineTo(4,9);c.moveTo(1,-1);c.lineTo(9,-3);c.stroke();
+        }
+        c.rotate(-heading);c.shadowBlur=0;c.fillStyle="#211b18";c.fillRect(-13,-17,26,3);
+        c.fillStyle="#81c76a";c.fillRect(-13,-17,26*health,3);c.restore();
+      }
+      function drawPreviewOn(c) {
+        if(!preview)return;
+        if(artilleryMode){
+          const position=artilleryPositions.find(item=>item.id===selectedArtillery);
+          const radius=position?forestRange(ARTILLERY_EXPLOSION_RADIUS,position.x,position.y,"artillery-position"):ARTILLERY_EXPLOSION_RADIUS;
+          c.save();c.strokeStyle="#f1bc72";c.lineWidth=2;c.setLineDash([6,5]);
+          c.beginPath();c.arc(preview.x,preview.y,radius,0,Math.PI*2);c.stroke();
+          c.fillStyle="#fff0d3";c.font="700 12px Segoe UI, sans-serif";c.textAlign="center";
+          c.fillText("FRAPPE ARTILLERIE",preview.x,preview.y-radius-8);c.restore();return;
+        }
+        if(!selectedBuild)return;
+        const type=unitTypes.find(t=>t.id===selectedBuild);
+        if(type.isArtilleryPosition){
+          const valid=money>=type.price&&artilleryPositions.length<ARTILLERY_POSITION_LIMIT&&canDeployAt(preview.x,preview.y);
+          c.save();c.globalAlpha=.72;drawArtilleryPosition(c,{...preview,id:-1,cooldown:0,hp:type.hp,maxHp:type.hp},1);
+          c.strokeStyle=valid?"#b8e4a0":"#ef8171";c.lineWidth=2;c.setLineDash([5,4]);
+          c.beginPath();c.arc(preview.x,preview.y,30,0,Math.PI*2);c.stroke();c.restore();return;
+        }
+        const ghost={id:-1,x:preview.x,y:preview.y,unitType:type.id,hp:type.hp,maxHp:type.hp,path:[[preview.x,preview.y]],segment:0};
+        c.save();c.globalAlpha=.72;drawEnemyOn(c,ghost);c.restore();
+        const valid=money>=type.price&&canDeployAt(preview.x,preview.y,type.id);
+        c.save();c.strokeStyle=valid?"#b8e4a0":"#ef8171";c.lineWidth=2;c.setLineDash([5,4]);c.beginPath();c.arc(preview.x,preview.y,25,0,Math.PI*2);c.stroke();c.restore();
+      }
+      // Simulation and map details are rendered as vectors in the 1280x720 world.
+      function enemyStep(enemy, dt) {
+        if(enemy.reached)return "reached";
+        if(!enemy.path||enemy.path.length<2){enemy.blockedBy=null;return "blocked";}
+        let move=enemy.speed*dt;
+        while(move>0 && enemy.segment<enemy.path.length-1) {
+          const [x2,y2]=enemy.path[enemy.segment+1], dx=x2-enemy.x,dy=y2-enemy.y,d=Math.hypot(dx,dy);
+          const blocker=roadblocks.find(block=>{
+            const projection=(block.x-enemy.x)*dx/d+(block.y-enemy.y)*dy/d;
+            return projection>=-2&&projection<=d+22&&pointSegmentDistance(block.x,block.y,[enemy.x,enemy.y],[x2,y2])<22;
+          });
+          if(blocker){
+            enemy.blockedBy=blocker.id;
+            const projection=Math.max(0,(blocker.x-enemy.x)*dx/d+(blocker.y-enemy.y)*dy/d-22);
+            const travel=Math.min(move,projection);
+            if(travel>0){enemy.x+=dx/d*travel;enemy.y+=dy/d*travel;}
+            return "blocked";
+          }
+          enemy.blockedBy=null;
+          if(crossesTrench([enemy.x,enemy.y],[x2,y2])){
+            const target=enemy.targetKind==="tower"?towers.find(tower=>tower.id===enemy.targetId):
+              enemy.targetKind==="battery"?enemyBatteries.find(battery=>battery.id===enemy.targetId):
+              enemy.targetKind==="city"?cities.find(city=>city.id===enemy.targetId):null;
+            const goal=target?[target.x,target.y]:enemy.orderPoint||[x2,y2];
+            const route=findOrderRoute([enemy.x,enemy.y],goal,enemy.unitType,enemy.fieldShortcut,
+              orderApproachDistance(enemy,enemy.targetKind));
+            if(!route){enemy.path=null;enemy.blockedBy=null;return "blocked";}
+            enemy.path=route;enemy.ingress=[[enemy.x,enemy.y]];enemy.segment=0;return null;
+          }
+          if(d<=move){enemy.x=x2;enemy.y=y2;enemy.segment++;move-=d;}else{enemy.x+=dx/d*move;enemy.y+=dy/d*move;move=0;}
+        }
+        if(enemy.segment>=enemy.path.length-1){enemy.reached=true;return "reached";}
+        return null;
+      }
+      function canDeployAt(x,y,unitType) {
+        const insideFrance=pointInPolygon(x,y,franceArea);
+        const deploymentZone=insideFrance?!isSectorActiveAt(x,y):x>=430;
+        return x>=0&&x<=W&&y>=0&&y<=H&&deploymentZone&&!isWater(x,y)&&
+          (!(unitType==="tank"||unitType==="sidecar")||isRoad(x,y))&&
+          !enemies.some(unit=>Math.hypot(unit.x-x,unit.y-y)<34)&&
+          !alliedDefenders.some(unit=>Math.hypot(unit.x-x,unit.y-y)<34)&&
+          !towers.some(tower=>Math.hypot(tower.x-x,tower.y-y)<34)&&
+          !artilleryPositions.some(position=>Math.hypot(position.x-x,position.y-y)<34)&&
+          !enemyBatteries.some(battery=>Math.hypot(battery.x-x,battery.y-y)<34)&&
+          !roadblocks.some(block=>Math.hypot(block.x-x,block.y-y)<30)&&
+          !mines.some(mine=>Math.hypot(mine.x-x,mine.y-y)<24)&&
+          !trenches.some(trench=>pointSegmentDistance(x,y,[trench.x1,trench.y1],[trench.x2,trench.y2])<20);
+      }
+      function canBuildArtilleryPositionAt(x,y) {
+        return !pointInPolygon(x,y,franceArea)&&canDeployAt(x,y,"artillery");
+      }
+      function attackerAt(p) {
+        return [...enemies].reverse().find(unit=>Math.hypot(unit.x-p.x,unit.y-p.y)<28);
+      }
+      function cityAt(p) {
+        return cities.find(city=>Math.hypot(city.x-p.x,city.y-p.y)<city.width/2);
+      }
+      function issueOrder(unit,point,targetKind,targetId) {
+        if(!unit)return false;
+        const target=targetKind==="tower"?towers.find(tower=>tower.id===targetId):
+          targetKind==="battery"?enemyBatteries.find(battery=>battery.id===targetId):
+          targetKind==="city"?cities.find(city=>city.id===targetId):null;
+        const destination=target?[target.x,target.y]:[point.x,point.y];
+        const maxGoalDistance=targetKind==="city"?CITY_CAPTURE_RADIUS:
+          target?unit.attackRange+8:Infinity;
+        const path=findOrderRoute([unit.x,unit.y],destination,unit.unitType,unit.fieldShortcut,maxGoalDistance);
+        if(!path||path.length<2){
+          logNode.textContent="Aucun itinéraire praticable vers cet objectif.";
+          return false;
+        }
+        unit.path=path;unit.orderPoint=target?destination:path[path.length-1];
+        unit.segment=0;unit.reached=false;unit.targetKind=targetKind;unit.targetId=targetId;
+        unit.targetCity=cities.reduce((nearest,city)=>{
+          const distance=Math.hypot(city.x-destination[0],city.y-destination[1]);
+          return !nearest||distance<nearest.distance?{city,distance}:nearest;
+        },null).city;
+        selectedAttacker=unit.id;selectedTower=null;
+        updateSelection();
+        const targetName=!target?null:targetKind==="tower"?target.type.name:
+          targetKind==="battery"?"Artillerie française":target.name;
+        logNode.textContent=target?`Ordre donné : ${unitTypes.find(type=>type.id===unit.unitType).name} vers ${targetName}.`:"Ordre de déplacement transmis.";
+        mapHint.textContent=target?"Objectif assigné. La trajectoire de l’unité sélectionnée est indiquée en pointillés.":"Ordre de déplacement assigné.";
+        return true;
+      }
+      function chooseInvasionRoute(city) {
+        const nearestDistance=Math.min(...invasionRoutes.map(route=>Math.hypot(route.path[0][0]-city.x,route.path[0][1]-city.y)));
+        const nearestRoutes=invasionRoutes.filter(route=>Math.hypot(route.path[0][0]-city.x,route.path[0][1]-city.y)<=nearestDistance+1);
+        return nearestRoutes[Math.floor(Math.random()*nearestRoutes.length)];
+      }
+      function damageTower(tower,amount,rewardPlayer=true) {
+        tower.hp=Math.max(0,tower.hp-amount);
+        if(tower.hp===0){
+          addDestructionEffect(tower.x,tower.y,34);
+          if(tower.id===selectedTower)selectedTower=null;
+          towers=towers.filter(item=>item.hp>0);
+          if(rewardPlayer){
+            money+=POSITION_DESTROYED_REWARD;
+            logNode.textContent=`${tower.type.name} détruite ! Prime : +${fmt(POSITION_DESTROYED_REWARD)} fr.`;
+            updateCards();
+          }else logNode.textContent=`${tower.type.name} détruite par une explosion.`;
+        }
+        updateSelection();
+      }
+      function damageArtilleryPosition(position,amount) {
+        if(position.hp<=0)return;
+        position.hp=Math.max(0,position.hp-amount);
+        if(position.hp===0){
+          addDestructionEffect(position.x,position.y,30);
+          artilleryPositions=artilleryPositions.filter(item=>item.id!==position.id);
+          artilleryShells=artilleryShells.filter(shell=>shell.targetKind!=="artilleryPosition"||shell.target!==position.id);
+          if(selectedArtillery===position.id){selectedArtillery=null;artilleryMode=false;}
+          logNode.textContent="Une position d’artillerie a été détruite par l’ennemi.";
+          updateCards();
+        }
+        updateSelection();
+      }
+      function awardEnemyKill(enemy) {
+        if(enemy.rewarded)return;
+        enemy.rewarded=true;
+        logNode.textContent=`Un ${unitTypes.find(type=>type.id===enemy.unitType).name.toLowerCase()} a été détruit par les fortifications.`;
+      }
+      function damageEnemy(enemy,amount) {
+        if(enemy.hp<=0)return;
+        enemy.hp=Math.max(0,enemy.hp-amount);
+        if(enemy.hp===0)awardEnemyKill(enemy);
+      }
+      function damageAlliedDefender(defender,amount) {
+        if(defender.hp<=0)return;
+        defender.hp=Math.max(0,defender.hp-amount);
+        if(defender.hp===0){
+          addDestructionEffect(defender.x,defender.y,28);
+          alliedDefenders=alliedDefenders.filter(unit=>unit.id!==defender.id);
+        }
+      }
+      function advanceAlliedDefender(defender,dt) {
+        if(!defender.path||defender.segment>=defender.path.length-1)return;
+        let move=defender.speed*dt;
+        while(move>0&&defender.segment<defender.path.length-1){
+          const [nextX,nextY]=defender.path[defender.segment+1];
+          const dx=nextX-defender.x,dy=nextY-defender.y,distance=Math.hypot(dx,dy);
+          defender.angle=Math.atan2(dy,dx);
+          if(distance<=move){
+            defender.x=nextX;defender.y=nextY;defender.segment++;move-=distance;
+          }else{
+            defender.x+=dx/distance*move;defender.y+=dy/distance*move;move=0;
+          }
+        }
+      }
+      function updateAlliedDefenders(dt) {
+        alliedDefenders.forEach(defender=>{
+          defender.cooldown=Math.max(0,defender.cooldown-dt);
+          defender.repathCooldown=Math.max(0,defender.repathCooldown-dt);
+          const target=enemies.filter(enemy=>enemy.hp>0&&pointInPolygon(enemy.x,enemy.y,franceArea)&&
+            Math.hypot(enemy.x-defender.x,enemy.y-defender.y)<=220)
+            .sort((a,b)=>Math.hypot(a.x-defender.x,a.y-defender.y)-Math.hypot(b.x-defender.x,b.y-defender.y))[0];
+          if(target){
+            const distance=Math.hypot(target.x-defender.x,target.y-defender.y);
+            if(distance<=defender.range*.8){
+              defender.path=null;defender.pathTargetId=target.id;
+            }else if(defender.pathTargetId!==target.id||defender.repathCooldown===0){
+              const approach=Math.min(defender.range*.75,distance-4);
+              const goal=defender.unitType==="tank"?[target.x,target.y]:[
+                target.x+(defender.x-target.x)/distance*approach,
+                target.y+(defender.y-target.y)/distance*approach
+              ];
+              defender.path=findAlliedDefenderRoute([defender.x,defender.y],goal,defender.unitType,
+                defender.unitType==="tank"?defender.range:Infinity);
+              defender.segment=0;defender.pathTargetId=target.id;defender.repathCooldown=.6;
+            }
+          }else{
+            if(Math.hypot(defender.x-defender.homeX,defender.y-defender.homeY)<=12){
+              defender.path=null;defender.pathTargetId=null;
+            }else if(defender.pathTargetId!=="home"||defender.repathCooldown===0){
+              defender.path=findAlliedDefenderRoute([defender.x,defender.y],[defender.homeX,defender.homeY],defender.unitType);
+              defender.segment=0;defender.pathTargetId="home";defender.repathCooldown=.8;
+            }
+          }
+          advanceAlliedDefender(defender,dt);
+          const targetInRange=enemies.filter(enemy=>enemy.hp>0&&pointInPolygon(enemy.x,enemy.y,franceArea)&&
+            Math.hypot(enemy.x-defender.x,enemy.y-defender.y)<=defender.range)
+            .sort((a,b)=>Math.hypot(a.x-defender.x,a.y-defender.y)-Math.hypot(b.x-defender.x,b.y-defender.y))[0];
+          if(!targetInRange)return;
+          defender.angle=Math.atan2(targetInRange.y-defender.y,targetInRange.x-defender.x);
+          if(defender.cooldown>0)return;
+          if(defender.unitType==="tank")addTankShot(defender,targetInRange);
+          bullets.push({x:defender.x,y:defender.y,target:targetInRange.id,speed:460,damage:defender.damage});
+          defender.cooldown=defender.rate;
+        });
+      }
+      function applyArtilleryExplosion(point,damage,radius,batteryDamage,rewardPlayer) {
+        if(rewardPlayer){
+          towers.slice().forEach(tower=>{
+            if(Math.hypot(tower.x-point.x,tower.y-point.y)<=radius)damageTower(tower,damage,true);
+          });
+          alliedDefenders.slice().forEach(defender=>{
+            if(Math.hypot(defender.x-point.x,defender.y-point.y)<=radius)damageAlliedDefender(defender,damage);
+          });
+        }else{
+          enemies.forEach(unit=>{
+            if(Math.hypot(unit.x-point.x,unit.y-point.y)<=radius)damageEnemy(unit,damage);
+          });
+        }
+        let destroyedBatteries=0;
+        if(rewardPlayer){
+          enemyBatteries.forEach(battery=>{
+            if(Math.hypot(battery.x-point.x,battery.y-point.y)>radius)return;
+            battery.hp=Math.max(0,battery.hp-batteryDamage);
+            if(battery.hp===0)destroyedBatteries++;
+          });
+          enemyBatteries=enemyBatteries.filter(battery=>battery.hp>0);
+        }
+        if(destroyedBatteries){
+          artilleryShells=[];
+          if(rewardPlayer){
+            money+=destroyedBatteries*POSITION_DESTROYED_REWARD;
+            updateCards();
+          }
+        }
+        explosions.push({x:point.x,y:point.y,life:.8,maxLife:.8,radius});
+        return destroyedBatteries;
+      }
+      function launchArtillery(point) {
+        const position=artilleryPositions.find(item=>item.id===selectedArtillery);
+        if(gameOver||!position)return;
+        if(!waveActive){
+          artilleryMode=false;
+          logNode.textContent="Les frappes d’artillerie ne sont disponibles que pendant un combat.";
+          mapHint.textContent="Lancez une vague pour activer les frappes d’artillerie.";
+          updateSelection();return;
+        }
+        if(position.cooldown>0){artilleryMode=false;logNode.textContent=`Position en rechargement : ${Math.ceil(position.cooldown)} s.`;updateSelection();return;}
+        position.cooldown=10;artilleryMode=false;resetArtilleryMode();
+        mapHint.textContent="Frappe déclenchée : cette position recharge pendant 10 secondes.";
+        const radius=forestRange(ARTILLERY_EXPLOSION_RADIUS,position.x,position.y,"artillery-position");
+        const destroyedBatteries=applyArtilleryExplosion(point,160,radius,170,true);
+        updateCards();updateSelection();
+        logNode.textContent=destroyedBatteries?`${destroyedBatteries} position${destroyedBatteries>1?"s":""} d’artillerie française détruite${destroyedBatteries>1?"s":""} ! Prime : +${fmt(destroyedBatteries*POSITION_DESTROYED_REWARD)} fr.`:"Frappe déclenchée contre les fortifications françaises.";
+      }
+      function rerouteEnemy(enemy,city) {
+        enemy.targetCity=city;
+        const prefix=[[enemy.x,enemy.y]];
+        let routeStart=[enemy.x,enemy.y];
+        if(enemy.ingress&&enemy.segment<enemy.ingress.length-1){
+          const remaining=enemy.ingress.slice(enemy.segment+1);
+          prefix.push(...remaining);routeStart=enemy.ingress[enemy.ingress.length-1];
+        }
+        const route=findOrderRoute(routeStart,[city.x,city.y],enemy.unitType,enemy.fieldShortcut,CITY_CAPTURE_RADIUS);
+        enemy.path=route?prefix.concat(route.slice(1)):null;
+        enemy.ingress=prefix.slice();
+        enemy.segment=0;enemy.reached=false;
+      }
+      function trenchTouchesSector(trench,city) {
+        const length=Math.hypot(trench.x2-trench.x1,trench.y2-trench.y1),steps=Math.ceil(length/12);
+        for(let i=0;i<=steps;i++){
+          const ratio=steps?i/steps:0;
+          if(sectorAt(trench.x1+(trench.x2-trench.x1)*ratio,trench.y1+(trench.y2-trench.y1)*ratio)===city)return true;
+        }
+        return false;
+      }
+      function repathEnemies() {
+        enemies.forEach(enemy=>{
+          if(!pointInPolygon(enemy.x,enemy.y,franceArea))return;
+          const target=enemy.targetKind==="tower"?towers.find(tower=>tower.id===enemy.targetId):
+            enemy.targetKind==="battery"?enemyBatteries.find(battery=>battery.id===enemy.targetId):
+            enemy.targetKind==="city"?cities.find(city=>city.id===enemy.targetId):null;
+          const destination=target?[target.x,target.y]:[enemy.targetCity.x,enemy.targetCity.y];
+          const route=findOrderRoute([enemy.x,enemy.y],destination,enemy.unitType,enemy.fieldShortcut,
+            enemy.targetKind?orderApproachDistance(enemy,enemy.targetKind):CITY_CAPTURE_RADIUS);
+          enemy.path=route;enemy.ingress=[[enemy.x,enemy.y]];enemy.segment=0;enemy.reached=false;
+          enemy.blockedBy=null;
+        });
+      }
+      function finishCampaign(victory) {
+        if(gameOver)return;
+        gameOver=true;waveActive=false;spawnQueue=0;stopEnemyBatteries();
+        document.getElementById("sectorBannerTitle").textContent=victory?"VICTOIRE":"DÉFAITE";
+        document.getElementById("sectorBannerMessage").textContent=victory?
+          "Les villes fortifiées sont tombées.":
+          "Plus de troupes ni de fonds pour lancer un nouvel assaut.";
+        document.getElementById("sectorBanner").style.display="block";
+        phaseNode.textContent=victory?"Victoire":"Défaite";
+        logNode.textContent=victory?
+          "Toutes les villes fortifiées ont été conquises.":
+          "Défaite : aucun assaut possible et fonds insuffisants pour déployer une troupe.";
+        mapHint.textContent=victory?"Victoire — la Ligne Maginot est tombée.":"Défaite — l’offensive ne peut plus continuer.";
+        updateCards();updateSelection();
+      }
+      function setSectorLost(city) {
+        if(city.lost)return;
+        city.lost=true;city.hp=0;selectedBuild=null;selectedTerrain=null;terrainDragStart=null;terrainDragEnd=null;resetArtilleryMode();
+        alliedDefenders=alliedDefenders.filter(defender=>defender.cityId!==city.id);
+        const destroyedTowers=towers.filter(tower=>sectorAt(tower.x,tower.y)===city);
+        const destroyedBatteries=enemyBatteries.filter(battery=>pointInPolygon(battery.x,battery.y,franceArea)&&sectorAt(battery.x,battery.y)===city);
+        const destroyedRoadblocks=roadblocks.filter(block=>sectorAt(block.x,block.y)===city);
+        const destroyedTowerIds=new Set(destroyedTowers.map(tower=>tower.id));
+        destroyedTowers.forEach(tower=>addDestructionEffect(tower.x,tower.y,34));
+        destroyedRoadblocks.forEach(block=>addDestructionEffect(block.x,block.y,26));
+        mines.filter(mine=>sectorAt(mine.x,mine.y)===city).forEach(mine=>addDestructionEffect(mine.x,mine.y,20));
+        destroyedBatteries.forEach(battery=>addDestructionEffect(battery.x,battery.y,30));
+        towers=towers.filter(tower=>!destroyedTowerIds.has(tower.id));
+        enemyBatteries=enemyBatteries.filter(battery=>!pointInPolygon(battery.x,battery.y,franceArea)||sectorAt(battery.x,battery.y)!==city);
+        roadblocks=roadblocks.filter(block=>!destroyedRoadblocks.includes(block));
+        mines=mines.filter(mine=>sectorAt(mine.x,mine.y)!==city);
+        trenches=trenches.filter(trench=>!trenchTouchesSector(trench,city));
+        if(selectedTower!==null&&destroyedTowerIds.has(selectedTower))selectedTower=null;
+        if(selectedArtillery!==null&&!artilleryPositions.some(position=>position.id===selectedArtillery))selectedArtillery=null;
+        const positionReward=(destroyedTowers.length+destroyedBatteries.length+destroyedRoadblocks.length)*POSITION_DESTROYED_REWARD;
+        money+=250+positionReward;
+        const activeCities=cities.filter(item=>!item.lost);
+        if(activeCities.length===0){
+          finishCampaign(true);return;
+        }
+        if(waveTargetCity===city){
+          waveTargetCity=activeCities[Math.floor(Math.random()*activeCities.length)];
+          waveEntryRoute=chooseInvasionRoute(waveTargetCity);
+        }
+        enemies.filter(unit=>unit.targetKind==="city"&&unit.targetId===city.id).forEach(unit=>{
+          unit.targetKind=null;unit.targetId=null;unit.reached=true;
+        });
+        logNode.textContent=`${city.name} est conquise ! Prime de conquête : 250 fr.${positionReward?` et ${fmt(positionReward)} fr pour les positions détruites`:""}.`;
+        mapHint.textContent=`${city.name} est conquise — continuez vers les villes restantes.`;
+        updateCards();updateSelection();
+      }
+      function chooseBatterySpot(occupied,previous) {
+        const valid=batterySpots.filter(([x,y])=>pointInPolygon(x,y,franceArea)&&!isWater(x,y));
+        let choices=valid.filter(([x,y])=>occupied.every(p=>Math.hypot(x-p[0],y-p[1])>70)&&previous.every(p=>Math.hypot(x-p[0],y-p[1])>80));
+        if(!choices.length)choices=valid.filter(([x,y])=>occupied.every(p=>Math.hypot(x-p[0],y-p[1])>70));
+        if(choices.length)return choices[Math.floor(Math.random()*choices.length)];
+        for(let i=0;i<500;i++){
+          const x=500+Math.random()*780,y=280+Math.random()*420;
+          if(pointInPolygon(x,y,franceArea)&&!isWater(x,y)&&occupied.every(p=>Math.hypot(x-p[0],y-p[1])>60))return [x,y];
+        }
+        return [930,320];
+      }
+      function prepareEnemyBatteriesForWave(nextWave) {
+        const previous=enemyBatteries.map(battery=>[battery.x,battery.y]),reserved=[];
+        enemyBatteries.forEach(battery=>{
+          const spot=chooseBatterySpot(reserved,previous);
+          reserved.push(spot);
+          battery.relocation={from:{x:battery.x,y:battery.y},to:{x:spot[0],y:spot[1]},elapsed:0,duration:1.1,moved:false};
+          battery.cooldown=5;
+        });
+        if(nextWave%2===0){
+          const spot=chooseBatterySpot(reserved,previous);
+          enemyBatteries.push({id:nextBatteryId++,x:spot[0],y:spot[1],hp:320,maxHp:320,range:390,cooldown:5,relocation:null,arrival:0});
+        }
+      }
+      function stopEnemyBatteries() {
+        enemyBatteries.forEach(battery=>{
+          if(!battery.relocation)return;
+          const relocation=battery.relocation,spot=relocation.elapsed<relocation.duration/2?relocation.from:relocation.to;
+          battery.x=spot.x;battery.y=spot.y;battery.relocation=null;
+        });
+      }
+      function updateBattery(battery,dt) {
+        if(!waveActive)return;
+        battery.cooldown-=dt;
+        if(battery.cooldown>0)return;
+        const target=enemies.filter(unit=>Math.hypot(unit.x-battery.x,unit.y-battery.y)<=forestRange(battery.range,battery.x,battery.y,"artillery-battery"))
+          .sort((a,b)=>Math.hypot(a.x-battery.x,a.y-battery.y)-Math.hypot(b.x-battery.x,b.y-battery.y))[0];
+        if(!target){battery.cooldown=.6;return;}
+        artilleryShells.push({x:battery.x,y:battery.y,target:target.id,targetKind:"attacker",speed:235,damage:27});
+        battery.cooldown=6;
+      }
+      function update(dt) {
+        if(paused)return;
+        tankShots=tankShots.filter(shot=>(shot.life-=dt)>0);
+        if(gameOver){explosions=explosions.filter(explosion=>(explosion.life-=dt)>0);return;}
+        const previousUnitCount=enemies.length;
+        cities.forEach(city=>city.capturing=false);
+        artilleryPositions.forEach(position=>{position.cooldown=Math.max(0,position.cooldown-dt);});
+        if(waveActive){
+          enemies.forEach(unit=>{
+            const orderedPosition=unit.targetKind==="tower"?towers.find(tower=>tower.id===unit.targetId):
+              unit.targetKind==="battery"?enemyBatteries.find(battery=>battery.id===unit.targetId):null;
+            const holdingAtRange=unit.unitType==="tank"&&orderedPosition&&
+              Math.hypot(unit.x-orderedPosition.x,unit.y-orderedPosition.y)<=unit.attackRange+8;
+            const outcome=unit.reached||holdingAtRange?"reached":enemyStep(unit,dt);
+            if(holdingAtRange)unit.reached=true;
+            unit.attackCooldown=Math.max(0,unit.attackCooldown-dt);
+            const nearbyDefender=alliedDefenders
+              .filter(defender=>Math.hypot(unit.x-defender.x,unit.y-defender.y)<=unit.attackRange+8)
+              .sort((a,b)=>Math.hypot(unit.x-a.x,unit.y-a.y)-Math.hypot(unit.x-b.x,unit.y-b.y))[0];
+            if(nearbyDefender&&unit.attackCooldown===0){
+              if(unit.unitType==="tank")addTankShot(unit,nearbyDefender);
+              damageAlliedDefender(nearbyDefender,unit.damage);unit.attackCooldown=unit.attackRate;
+            }
+            if(outcome==="blocked"&&unit.blockedBy&&unit.attackCooldown===0){
+              const block=roadblocks.find(item=>item.id===unit.blockedBy);
+              if(block){
+                block.hp=Math.max(0,block.hp-unit.damage);unit.attackCooldown=.8;
+                if(block.hp===0){
+                  addDestructionEffect(block.x,block.y,26);
+                  roadblocks=roadblocks.filter(item=>item.id!==block.id);
+                  money+=POSITION_DESTROYED_REWARD;
+                  logNode.textContent=`Un barrage routier a été détruit ! Prime : +${fmt(POSITION_DESTROYED_REWARD)} fr.`;
+                  updateCards();
+                }
+              }
+            }
+            if(unit.targetKind==="tower"){
+              const target=towers.find(tower=>tower.id===unit.targetId);
+              if(!target){unit.targetKind=null;unit.targetId=null;unit.reached=true;return;}
+              if(Math.hypot(unit.x-target.x,unit.y-target.y)<=unit.attackRange+8&&unit.attackCooldown===0){
+                if(unit.unitType==="tank")addTankShot(unit,target);
+                damageTower(target,unit.damage);unit.attackCooldown=unit.attackRate;
+              }
+            }else if(unit.targetKind==="battery"){
+              const target=enemyBatteries.find(battery=>battery.id===unit.targetId);
+              if(!target){unit.targetKind=null;unit.targetId=null;unit.reached=true;return;}
+              if(Math.hypot(unit.x-target.x,unit.y-target.y)<=unit.attackRange+8&&unit.attackCooldown===0){
+                if(unit.unitType==="tank")addTankShot(unit,target);
+                target.hp=Math.max(0,target.hp-unit.damage);unit.attackCooldown=unit.attackRate;
+                if(target.hp===0){
+                  addDestructionEffect(target.x,target.y,30);
+                  enemyBatteries=enemyBatteries.filter(battery=>battery.id!==target.id);
+                  money+=POSITION_DESTROYED_REWARD;
+                  logNode.textContent=`Position d’artillerie française détruite ! Prime : +${fmt(POSITION_DESTROYED_REWARD)} fr.`;
+                  updateCards();
+                }
+              }
+            }else if(unit.targetKind==="city"){
+              const target=cities.find(city=>city.id===unit.targetId);
+              if(!target||target.lost){unit.targetKind=null;unit.targetId=null;unit.reached=true;return;}
+              if(outcome==="reached"&&Math.hypot(unit.x-target.x,unit.y-target.y)<=CITY_CAPTURE_RADIUS){
+                target.capturing=true;
+                if(unit.attackCooldown===0){
+                  if(unit.unitType==="tank")addTankShot(unit,target);
+                  target.hp=Math.max(0,target.hp-unit.damage);unit.attackCooldown=unit.attackRate;
+                  if(target.hp===0)setSectorLost(target);
+                }
+              }
+            }else if(unit.targetKind==="move"&&outcome==="reached"){
+              unit.targetKind=null;unit.reached=true;
+            }
+          });
+          updateAlliedDefenders(dt);
+          const triggeredMines=mines.filter(mine=>enemies.some(unit=>Math.hypot(unit.x-mine.x,unit.y-mine.y)<=forestRange(mine.radius,mine.x,mine.y,"mine")));
+          triggeredMines.forEach(mine=>{
+            const radius=forestRange(mine.radius,mine.x,mine.y,"mine");
+            enemies.forEach(unit=>{
+              if(Math.hypot(unit.x-mine.x,unit.y-mine.y)<=radius)damageEnemy(unit,mine.damage);
+            });
+            explosions.push({x:mine.x,y:mine.y,life:.55,maxLife:.55,radius});
+          });
+          if(triggeredMines.length){
+            mines=mines.filter(mine=>!triggeredMines.includes(mine));
+            logNode.textContent="Une mine défensive a explosé au passage de vos troupes.";
+          }
+          enemies=enemies.filter(unit=>unit.hp>0);
+        }
+        towers.forEach(tower=>{
+          if(!waveActive)return;
+          if(tower.type.kind==="rotating")tower.angle=(tower.angle+dt*Math.PI)%(Math.PI*2);
+          tower.cooldown-=dt;
+          if(tower.cooldown>0)return;
+          const targetsInRange=enemies.filter(enemy=>{
+            const distance=Math.hypot(enemy.x-tower.x,enemy.y-tower.y);
+            const targetType=tower.type.targetType;
+            const canTarget=!targetType||targetType==="all"||enemy.unitType===targetType||(targetType==="soldier"&&enemy.unitType==="sidecar");
+            return canTarget&&distance<=forestRange(tower.type.range,tower.x,tower.y,tower.type.id);
+          });
+          if(tower.type.kind==="double"){
+            const firedDirections=[tower.angle,tower.angle+Math.PI].filter(direction=>{
+              const target=targetsInRange
+                .filter(enemy=>{
+                  const angle=Math.atan2(enemy.y-tower.y,enemy.x-tower.x);
+                  return Math.abs(Math.atan2(Math.sin(angle-direction),Math.cos(angle-direction)))<=.62;
+                })
+                .sort((a,b)=>Math.hypot(a.x-tower.x,a.y-tower.y)-Math.hypot(b.x-tower.x,b.y-tower.y))[0];
+              if(!target)return false;
+              bullets.push({
+                x:tower.x+Math.cos(direction)*12,y:tower.y+Math.sin(direction)*12,
+                target:target.id,speed:480,damage:tower.type.damage
+              });
+              return true;
+            });
+            if(firedDirections.length)tower.cooldown=tower.type.rate;
+          }else{
+            const target=targetsInRange.find(enemy=>angleAllowed(tower,Math.atan2(enemy.y-tower.y,enemy.x-tower.x)));
+            if(target){
+              bullets.push({x:tower.x,y:tower.y,target:target.id,speed:tower.type.isArtilleryCasemate?250:480,damage:tower.type.damage,
+                splashRadius:tower.type.isArtilleryCasemate?forestRange(tower.type.blastRadius,tower.x,tower.y,tower.type.id):0});
+              tower.cooldown=tower.type.rate;
+            }
+          }
+        });
+        bullets=bullets.filter(b=>{
+          const target=enemies.find(e=>e.id===b.target);if(!target)return false;
+          const dx=target.x-b.x,dy=target.y-b.y,d=Math.hypot(dx,dy),step=b.speed*dt;
+          if(d<=step){
+            if(b.splashRadius)applyArtilleryExplosion({x:target.x,y:target.y},b.damage,b.splashRadius,b.damage,false);
+            else damageEnemy(target,b.damage);
+            return false;
+          }
+          b.x+=dx/d*step;b.y+=dy/d*step;return true;
+        });
+        enemyBatteries.forEach(battery=>updateBattery(battery,dt));
+        artilleryShells=artilleryShells.filter(shell=>{
+          const target=enemies.find(unit=>unit.id===shell.target);
+          if(!target)return false;
+          const dx=target.x-shell.x,dy=target.y-shell.y,d=Math.hypot(dx,dy),step=shell.speed*dt;
+          if(d<=step){damageEnemy(target,shell.damage);return false;}
+          shell.x+=dx/d*step;shell.y+=dy/d*step;return true;
+        });
+        enemies=enemies.filter(unit=>unit.hp>0);
+        explosions=explosions.filter(explosion=>(explosion.life-=dt)>0);
+        if(waveActive&&!enemies.some(unit=>unit.targetKind)){
+          waveActive=false;
+          if(wave%3===0)isNight=!isNight;
+          phaseNode.textContent="Préparation";
+          logNode.textContent=`Assaut terminé${wave%3===0?` : le secteur passe en ${isNight?"nuit":"jour"}`:""}. Déployez des renforts ou donnez de nouveaux ordres.`;
+          updateCards();
+        }
+        if(enemies.length!==previousUnitCount)updateCards();
+        if(!gameOver&&!waveActive&&enemies.length===0&&money<MIN_ASSAULT_UNIT_PRICE){
+          finishCampaign(false);return;
+        }
+        if(selectedTower!==null||selectedAttacker!==null||selectedArtillery!==null)updateSelection();
+      }
+      function loop(time) {
+        const dt=Math.min(.05,(time-lastFrame)/1000||0); lastFrame=time;
+        update(dt);
+        render();
+        requestAnimationFrame(loop);
+      }
+      function render() {
+        const rect=canvas.getBoundingClientRect(); ctx.clearRect(0,0,rect.width,rect.height);
+        ctx.save();ctx.translate(offsetX,offsetY);ctx.scale(scale,scale);drawBase(ctx);
+        drawNightOverlay(ctx);
+        if(showRanges)towers.forEach(t=>drawRangeOn(ctx,t,.12));
+        towers.forEach(t=>drawTowerOn(ctx,t));enemyBatteries.forEach(battery=>drawEnemyBattery(ctx,battery));
+        artilleryPositions.forEach(position=>drawArtilleryPosition(ctx,position,1));
+        drawRoadblocks(ctx);drawMines(ctx);alliedDefenders.forEach(defender=>drawAlliedDefender(ctx,defender));enemies.forEach(e=>drawEnemyOn(ctx,e));
+        drawTankShots(ctx);
+        bullets.forEach(b=>{ctx.fillStyle="#ffe7a0";ctx.beginPath();ctx.arc(b.x,b.y,3,0,Math.PI*2);ctx.fill();});
+        artilleryShells.forEach(shell=>{ctx.fillStyle="#dc8b56";ctx.beginPath();ctx.arc(shell.x,shell.y,4,0,Math.PI*2);ctx.fill();});
+        drawExplosions(ctx);
+        drawPreviewOn(ctx);ctx.restore();
+      }
+      function towerAt(p) { return [...towers].reverse().find(t=>Math.hypot(t.x-p.x,t.y-p.y)<25); }
+      function enemyBatteryAt(p) { return [...enemyBatteries].reverse().find(battery=>Math.hypot(battery.x-p.x,battery.y-p.y)<28); }
+      function nearestRoadAngle(x,y) {
+        let closest=Infinity,angle=0;
+        roadRoutes.forEach(route=>route.forEach((point,i)=>{
+          if(!i)return;
+          const distance=pointSegmentDistance(x,y,route[i-1],point);
+          if(distance<closest){closest=distance;angle=Math.atan2(point[1]-route[i-1][1],point[0]-route[i-1][0])+Math.PI/2;}
+        }));
+        return angle;
+      }
+      function terrainPointValid(tool,p) {
+        if(!pointInPolygon(p.x,p.y,franceArea)||!isSectorBuildableAt(p.x,p.y)||isWater(p.x,p.y))return false;
+        if(alliedDefenders.some(unit=>Math.hypot(unit.x-p.x,unit.y-p.y)<32)||
+          towers.some(t=>Math.hypot(t.x-p.x,t.y-p.y)<32)||roadblocks.some(b=>Math.hypot(b.x-p.x,b.y-p.y)<36)||
+          artilleryPositions.some(position=>Math.hypot(position.x-p.x,position.y-p.y)<32)||
+          mines.some(m=>Math.hypot(m.x-p.x,m.y-p.y)<24)||
+          trenches.some(t=>pointSegmentDistance(p.x,p.y,[t.x1,t.y1],[t.x2,t.y2])<14))return false;
+        return tool!=="roadblock"||isRoad(p.x,p.y);
+      }
+      function canDrawTrench(start,end) {
+        const length=Math.hypot(end.x-start.x,end.y-start.y);
+        if(length<60||length>360)return false;
+        const sector=sectorAt(start.x,start.y),steps=Math.ceil(length/8);
+        for(let i=0;i<=steps;i++){
+          const t=i/steps,p={x:start.x+(end.x-start.x)*t,y:start.y+(end.y-start.y)*t};
+          if(sectorAt(p.x,p.y).id!==sector.id||!terrainPointValid("trench",p))return false;
+        }
+        return true;
+      }
+      function randomDefensePoint(city,clearance,roadOnly) {
+        for(let attempt=0;attempt<700;attempt++){
+          const point={x:city.x+(Math.random()-.5)*360,y:city.y+(Math.random()-.5)*300};
+          if(!pointInPolygon(point.x,point.y,franceArea)||sectorAt(point.x,point.y)!==city||isWater(point.x,point.y))continue;
+          if(roadOnly&&!isRoad(point.x,point.y))continue;
+          const occupied=[
+            ...towers.map(item=>[item.x,item.y]),
+            ...alliedDefenders.map(item=>[item.x,item.y]),
+            ...artilleryPositions.map(item=>[item.x,item.y]),
+            ...enemyBatteries.map(item=>[item.x,item.y]),
+            ...roadblocks.map(item=>[item.x,item.y]),
+            ...mines.map(item=>[item.x,item.y])
+          ];
+          if(occupied.every(([x,y])=>Math.hypot(x-point.x,y-point.y)>=clearance))return point;
+        }
+        return null;
+      }
+      function deployRandomDefenses() {
+        const fortificationTypes=types.filter(item=>item.kind==="simple"||item.kind==="double"||item.isArtilleryCasemate);
+        let fortificationId=1;
+        cities.forEach(city=>{
+          for(let index=0;index<3;index++){
+            const point=randomDefensePoint(city,55,false);
+            if(!point)continue;
+            const type=fortificationTypes[Math.floor(Math.random()*fortificationTypes.length)];
+            if(!type)continue;
+            towers.push({id:fortificationId++,type,x:point.x,y:point.y,
+              angle:Math.atan2(360-point.y,1100-point.x),cooldown:0,hp:type.hp,maxHp:type.hp});
+          }
+        });
+        cities.forEach(city=>{
+          const point=randomDefensePoint(city,78,false);
+          if(point)enemyBatteries.push({id:nextBatteryId++,x:point.x,y:point.y,hp:320,maxHp:320,range:320,cooldown:1+Math.random()*4});
+        });
+        cities.forEach(city=>{
+          for(let index=0;index<2;index++){
+            const point=randomDefensePoint(city,42,true);
+            if(point)roadblocks.push({id:Date.now()+Math.random(),x:point.x,y:point.y,
+              angle:nearestRoadAngle(point.x,point.y),hp:260,maxHp:260});
+          }
+          for(let index=0;index<3;index++){
+            const point=randomDefensePoint(city,32,false);
+            if(point)mines.push({id:Date.now()+Math.random(),x:point.x,y:point.y,damage:110,radius:58});
+          }
+          for(let index=0;index<2;index++){
+            const start=randomDefensePoint(city,28,false);
+            if(!start)continue;
+            const angle=Math.random()*Math.PI*2,length=80+Math.random()*110;
+            const end={x:start.x+Math.cos(angle)*length,y:start.y+Math.sin(angle)*length};
+            if(canDrawTrench(start,end))trenches.push({id:Date.now()+Math.random(),x1:start.x,y1:start.y,x2:end.x,y2:end.y});
+          }
+        });
+      }
+      function placeTerrain(tool,p,start) {
+        if(gameOver)return;
+        const type=terrainTypes.find(t=>t.id===tool);
+        if(tool==="trench"){
+          const length=Math.hypot(p.x-start.x,p.y-start.y),cost=Math.ceil(length);
+          if(!canDrawTrench(start,p)){logNode.textContent="Fossé invalide : tracez 60 à 360 unités en France, dans un secteur actif.";return;}
+          if(money<cost){logNode.textContent=`Fonds insuffisants : le fossé coûte ${fmt(cost)} fr.`;return;}
+          money-=cost;trenches.push({id:Date.now()+Math.random(),x1:start.x,y1:start.y,x2:p.x,y2:p.y});
+          repathEnemies();logNode.textContent=`Fossé antichar tracé : ${fmt(cost)} fr.`;updateCards();return;
+        }
+        if(!type||money<type.price){logNode.textContent=`Fonds insuffisants : ${type?fmt(type.price):0} fr requis.`;return;}
+        if(!terrainPointValid(tool,p)){
+          logNode.textContent=tool==="roadblock"?"Un barrage doit être posé sur une route libre, en France et dans un secteur actif.":"Pose impossible ici : choisissez un emplacement libre en France, dans un secteur actif.";
+          return;
+        }
+        money-=type.price;
+        if(tool==="roadblock")roadblocks.push({id:Date.now()+Math.random(),x:p.x,y:p.y,angle:nearestRoadAngle(p.x,p.y),hp:260,maxHp:260});
+        else mines.push({id:Date.now()+Math.random(),x:p.x,y:p.y,damage:110,radius:58});
+        logNode.textContent=`${type.name} posé pour ${fmt(type.price)} fr.`;updateCards();
+      }
+      function placeAttacker(p) {
+        const type=unitTypes.find(item=>item.id===selectedBuild);if(!type)return;
+        if(type.isArtilleryPosition){placeArtilleryPosition(p);return;}
+        if(gameOver){logNode.textContent="La campagne est terminée.";return;}
+        if(money<type.price){logNode.textContent="Budget insuffisant pour cette unité.";return;}
+        const roadVehicle=type.id==="tank"||type.id==="sidecar";
+        const spawnPoint=roadVehicle?closestRoadPoint([p.x,p.y]):[p.x,p.y];
+        if(!spawnPoint||!canDeployAt(spawnPoint[0],spawnPoint[1],type.id)){
+          logNode.textContent=`Déploiement impossible : choisissez un emplacement libre en Allemagne ou dans une zone conquise${type.id==="tank"||type.id==="sidecar"?", sur une route":""}.`;
+          return;
+        }
+        money-=type.price;
+        const unit={id:nextEnemyId++,x:spawnPoint[0],y:spawnPoint[1],path:[[spawnPoint[0],spawnPoint[1]]],segment:0,hp:type.hp,maxHp:type.hp,
+          speed:type.speed,unitType:type.id,damage:type.damage,attackRange:type.range,attackRate:type.rate,
+          attackCooldown:0,reached:true,targetKind:null,targetId:null,targetCity:null,fieldShortcut:type.id!=="tank"};
+        enemies.push(unit);selectedAttacker=unit.id;selectedTower=null;selectedBuild=null;
+        updateCards();updateSelection();
+        logNode.textContent=`Unité déployée : ${type.name}. Sélectionnez-la puis cliquez sur son objectif.`;
+        mapHint.textContent="Unité déployée. Cliquez sur une fortification ou une ville pour lui donner un ordre.";
+      }
+      function placeArtilleryPosition(p) {
+        if(gameOver)return;
+        const type=unitTypes.find(item=>item.isArtilleryPosition);
+        if(artilleryPositions.length>=ARTILLERY_POSITION_LIMIT){
+          logNode.textContent=`Limite atteinte : ${ARTILLERY_POSITION_LIMIT} positions d’artillerie au maximum.`;
+          updateCards();return;
+        }
+        if(money<type.price){logNode.textContent=`Il faut ${fmt(type.price)} fr pour déployer une position d’artillerie.`;return;}
+        if(!canBuildArtilleryPositionAt(p.x,p.y)){
+          logNode.textContent="Position invalide : choisissez un emplacement libre en Allemagne.";
+          return;
+        }
+        money-=type.price;
+        const position={id:Date.now()+Math.random(),x:p.x,y:p.y,cooldown:0,hp:type.hp,maxHp:type.hp};
+        artilleryPositions.push(position);selectedArtillery=position.id;selectedAttacker=null;selectedTower=null;
+        selectedBuild=null;
+        logNode.textContent=`Position d’artillerie déployée pour ${fmt(type.price)} fr.`;
+        mapHint.textContent=waveActive?"Sélectionnez la position puis cliquez sur la carte pour choisir sa cible.":"Les frappes seront disponibles pendant l’assaut.";
+        updateCards();updateSelection();
+      }
+      let pressStart = null;
+      canvas.addEventListener("pointermove",e=>{
+        const rect=canvas.getBoundingClientRect(),p=screenToWorld(e.clientX-rect.left,e.clientY-rect.top);
+        preview={x:p.x,y:p.y,angle:preview?preview.angle:0};
+        if(terrainDragStart)terrainDragEnd=p;
+        if(pressStart && !selectedBuild && !selectedTerrain && !dragging && Math.hypot(e.clientX-pressStart.x,e.clientY-pressStart.y)>4) {
+          dragging=true; canvas.setPointerCapture(e.pointerId); canvas.classList.add("panning");
+        }
+        if(dragging&&dragStart){offsetX+=e.clientX-dragStart.x;offsetY+=e.clientY-dragStart.y;dragStart={x:e.clientX,y:e.clientY};}
+      });
+      canvas.addEventListener("pointerdown",e=>{
+        if(e.button===0&&selectedTerrain==="trench"){
+          const rect=canvas.getBoundingClientRect();terrainDragStart=screenToWorld(e.clientX-rect.left,e.clientY-rect.top);terrainDragEnd=terrainDragStart;
+          canvas.setPointerCapture(e.pointerId);return;
+        }
+        if(e.button===1 || (!selectedBuild && !selectedTerrain && e.button===0)) {
+          pressStart={x:e.clientX,y:e.clientY}; dragStart={x:e.clientX,y:e.clientY};
+          if(e.button===1) {dragging=true;canvas.setPointerCapture(e.pointerId);canvas.classList.add("panning");}
+        }
+      });
+      canvas.addEventListener("pointerup",e=>{
+        if(dragging){dragging=false;dragStart=null;pressStart=null;canvas.classList.remove("panning");return;}
+        if(e.button!==0)return;
+        pressStart=null; dragStart=null;
+        const rect=canvas.getBoundingClientRect(),p=screenToWorld(e.clientX-rect.left,e.clientY-rect.top);
+        if(selectedBuild){placeAttacker(p);return;}
+        if(artilleryMode){launchArtillery(p);return;}
+        const artilleryPosition=artilleryPositions.slice().reverse().find(position=>Math.hypot(position.x-p.x,position.y-p.y)<30);
+        if(artilleryPosition){
+          selectedArtillery=artilleryPosition.id;selectedAttacker=null;selectedTower=null;
+          if(artilleryPosition.cooldown>0){
+            artilleryMode=false;logNode.textContent=`Position en rechargement : ${Math.ceil(artilleryPosition.cooldown)} s.`;
+            mapHint.textContent=`Rechargement : ${Math.ceil(artilleryPosition.cooldown)} secondes.`;
+          }else if(!waveActive){
+            artilleryMode=false;logNode.textContent="Les frappes d’artillerie sont disponibles pendant l’assaut.";
+            mapHint.textContent="Lancez l’assaut pour utiliser cette position d’artillerie.";
+          }else{
+            artilleryMode=true;mapHint.textContent="Cliquez sur la carte pour choisir la cible de la frappe.";
+          }
+          updateSelection();return;
+        }
+        const unit=attackerAt(p);
+        if(selectedAttacker!==null&&unit&&unit.id!==selectedAttacker){
+          selectedAttacker=unit.id;updateSelection();mapHint.textContent="Unité sélectionnée : cliquez sur une fortification ou une ville pour lui donner un ordre.";return;
+        }
+        if(selectedAttacker!==null){
+          const targetBattery=enemyBatteryAt(p),targetTower=towerAt(p),targetCity=cityAt(p);
+          if(targetBattery){issueOrder(enemies.find(item=>item.id===selectedAttacker),p,"battery",targetBattery.id);return;}
+          if(targetTower){issueOrder(enemies.find(item=>item.id===selectedAttacker),p,"tower",targetTower.id);return;}
+          if(targetCity){issueOrder(enemies.find(item=>item.id===selectedAttacker),p,"city",targetCity.id);return;}
+          if(pointInPolygon(p.x,p.y,franceArea)){issueOrder(enemies.find(item=>item.id===selectedAttacker),p,"move",null);return;}
+        }
+        if(unit){selectedAttacker=unit.id;selectedTower=null;updateSelection();mapHint.textContent="Unité sélectionnée : cliquez sur une fortification ou une ville pour lui donner un ordre.";return;}
+        const tower=towerAt(p);
+        if(tower){selectedTower=tower.id;selectedArtillery=null;selectedBuild=null;updateCards();updateSelection();}
+        else {selectedTower=null;selectedAttacker=null;updateSelection();}
+      });
+      canvas.addEventListener("pointercancel",()=>{dragging=false;dragStart=null;pressStart=null;canvas.classList.remove("panning");});
+      canvas.addEventListener("contextmenu",e=>{
+        e.preventDefault();
+        if(selectedAttacker===null)return;
+        const rect=canvas.getBoundingClientRect(),p=screenToWorld(e.clientX-rect.left,e.clientY-rect.top);
+        const targetBattery=enemyBatteryAt(p),targetTower=towerAt(p),targetCity=cityAt(p);
+        if(targetBattery)issueOrder(enemies.find(item=>item.id===selectedAttacker),p,"battery",targetBattery.id);
+        else if(targetTower)issueOrder(enemies.find(item=>item.id===selectedAttacker),p,"tower",targetTower.id);
+        else if(targetCity)issueOrder(enemies.find(item=>item.id===selectedAttacker),p,"city",targetCity.id);
+        else if(pointInPolygon(p.x,p.y,franceArea))issueOrder(enemies.find(item=>item.id===selectedAttacker),p,"move",null);
+      });
+      canvas.addEventListener("wheel",e=>{e.preventDefault();const rect=canvas.getBoundingClientRect();zoomAt(e.clientX-rect.left,e.clientY-rect.top,e.deltaY<0?1.18:1/1.18);},{passive:false});
+      document.addEventListener("keydown",e=>{
+        if(e.key.toLowerCase()==="p"){if(paused)resumeGame();else showPauseMenu();return;}
+        if(e.key==="Escape"){
+          if(paused){resumeGame();return;}
+          selectedBuild=null;selectedTerrain=null;selectedAttacker=null;updateCards();updateSelection();
+        }
+      });
+      document.getElementById("cancelBtn").addEventListener("click",()=>{
+        const unit=enemies.find(item=>item.id===selectedAttacker);
+        if(unit){unit.targetKind=null;unit.targetId=null;unit.reached=true;}
+        selectedBuild=null;selectedAttacker=null;selectedArtillery=null;artilleryMode=false;updateCards();updateSelection();
+        mapHint.textContent="Choisissez une unité à déployer ou sélectionnez une unité pour lui donner un ordre.";
+      });
+      document.getElementById("rangeBtn").addEventListener("click",e=>{showRanges=!showRanges;e.currentTarget.textContent=`◎ Portées : ${showRanges?"oui":"non"}`;});
+      document.getElementById("pauseBtn").addEventListener("click",()=>paused?resumeGame():showPauseMenu());
+      document.getElementById("resumeBtn").addEventListener("click",resumeGame);
+      document.getElementById("menuResumeBtn").addEventListener("click",resumeGame);
+      document.getElementById("tutorialLink").addEventListener("click",event=>{event.preventDefault();showTutorial();});
+      document.getElementById("mainMenuTutorialBtn").addEventListener("click",showTutorial);
+      document.getElementById("closeTutorialBtn").addEventListener("click",closeTutorial);
+      document.getElementById("newGameBtn").addEventListener("click",()=>window.location.reload());
+      document.getElementById("returnMenuBtn").addEventListener("click",()=>{window.location.href="../../menu.html";});
+      document.getElementById("modeMenuBtn").addEventListener("click",()=>{window.location.href="../../menu.html";});
+      document.getElementById("modeMenuFromMainBtn").addEventListener("click",()=>{window.location.href="../../menu.html";});
+      musicVolume.addEventListener("input",()=>{
+        musicPlayer.volume=Number(musicVolume.value);
+        audioStatus.textContent=Number(musicVolume.value)===0?"Musique coupée.":"Volume de la musique ajusté.";
+      });
+      document.addEventListener("pointerdown",startMusicOnInteraction);
+      document.addEventListener("keydown",startMusicOnInteraction);
+      document.getElementById("waveBtn").addEventListener("click",()=>{
+        if(gameOver||waveActive)return;
+        if(!enemies.some(unit=>unit.targetKind)){
+          logNode.textContent="Donnez au moins un ordre à vos unités avant de lancer l’assaut.";
+          return;
+        }
+        wave++;waveActive=true;phaseNode.textContent="Assaut";
+        document.getElementById("waveBtn").textContent="Assaut en cours";
+        logNode.textContent=`Assaut ${wave} lancé : vos unités avancent vers leurs objectifs.`;
+        updateCards();
+      });
+      document.getElementById("zoomIn").addEventListener("click",()=>zoomAt(canvas.clientWidth/2,canvas.clientHeight/2,1.3));
+      document.getElementById("zoomOut").addEventListener("click",()=>zoomAt(canvas.clientWidth/2,canvas.clientHeight/2,1/1.3));
+      document.getElementById("centerBtn").addEventListener("click",fitMap);
+      window.addEventListener("resize",resize);
+      deployRandomDefenses();buildCards();resize();requestAnimationFrame(loop);playBattleMusic();
+    })();
+  </script>
+</body>
+</html>
